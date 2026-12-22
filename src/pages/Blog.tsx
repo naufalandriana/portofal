@@ -70,6 +70,7 @@ const Blog = () => {
   }, [i18n.language]);
 
   const fetchPosts = async () => {
+    if (!supabase) { setLoading(false); return; }
     const { data, error } = await supabase
       .from('posts')
       .select('id, slug, title, excerpt, created_at')

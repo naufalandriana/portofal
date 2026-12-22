@@ -264,13 +264,7 @@
             "Network Administration"
           ],
           "credential": "21212087840-8851/DTA/BLSDM.Komdigi/2026"
-        }},
-      "upcoming": {
-        "title": "Sertifikasi Baru",
-        "issuer": "Segera Hadir",
-        "date": "Diperkirakan Maret 2025", 
-        "description": "Sedang mengerjakan sertifikasi profesional baru untuk memperluas keahlian"
-      }
+        }}
     }
   },
   "footer": {
@@ -283,6 +277,12 @@
     "noProjects": "Tidak ada proyek yang ditemukan dalam kategori ini",
     "categories": ["Semua", "Pengembangan Web", "Networking"],
     "items": {
+      "cucikendaraan": {
+        "title": "Cahaya Steam – Car & Bike Wash",
+        "category": "Pengembangan Web",
+        "description": "Website manajemen usaha cuci kendaraan untuk mengelola data kendaraan dan operasional bisnis dengan sistem akses Admin dan Guest.",
+        "tech": ["Next.js", "React.js", "TypeScript", "Vercel"]
+      },
       "portofal": {
         "title": "Portofal",
         "category": "Pengembangan Web",

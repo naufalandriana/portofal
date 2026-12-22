@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#004ac6" />
+  <title>Demo Sistem Manajemen Cuci Kendaraan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            primary: 'rgb(var(--rgb-primary) / <alpha-value>)',
+            'primary-container': 'rgb(var(--rgb-primary-container) / <alpha-value>)',
+            'on-primary': 'rgb(var(--rgb-on-primary) / <alpha-value>)',
+            'on-primary-container': 'rgb(var(--rgb-on-primary-container) / <alpha-value>)',
+            secondary: 'rgb(var(--rgb-secondary) / <alpha-value>)',
+            'secondary-container': 'rgb(var(--rgb-secondary-container) / <alpha-value>)',
+            'on-secondary-container': 'rgb(var(--rgb-on-secondary-container) / <alpha-value>)',
+            background: 'rgb(var(--rgb-background) / <alpha-value>)',
+            surface: 'rgb(var(--rgb-surface) / <alpha-value>)',
+            'surface-container-lowest': 'rgb(var(--rgb-surface-container-lowest) / <alpha-value>)',
+            'surface-container-low': 'rgb(var(--rgb-surface-container-low) / <alpha-value>)',
+            'surface-container': 'rgb(var(--rgb-surface-container) / <alpha-value>)',
+            'surface-container-high': 'rgb(var(--rgb-surface-container-high) / <alpha-value>)',
+            'surface-container-highest': 'rgb(var(--rgb-surface-container-highest) / <alpha-value>)',
+            'on-surface': 'rgb(var(--rgb-on-surface) / <alpha-value>)',
+            'on-surface-variant': 'rgb(var(--rgb-on-surface-variant) / <alpha-value>)',
+            outline: 'rgb(var(--rgb-outline) / <alpha-value>)',
+            'outline-variant': 'rgb(var(--rgb-outline-variant) / <alpha-value>)',
+            error: 'rgb(var(--rgb-error) / <alpha-value>)',
+            'error-container': 'rgb(var(--rgb-error-container) / <alpha-value>)',
+            'on-error': 'rgb(var(--rgb-on-error) / <alpha-value>)',
+            'on-error-container': 'rgb(var(--rgb-on-error-container) / <alpha-value>)',
+            success: 'rgb(var(--rgb-success) / <alpha-value>)',
+            'success-container': 'rgb(var(--rgb-success-container) / <alpha-value>)',
+            'on-success-container': 'rgb(var(--rgb-on-success-container) / <alpha-value>)',
+            tertiary: 'rgb(var(--rgb-tertiary) / <alpha-value>)',
+            'tertiary-container': 'rgb(var(--rgb-tertiary-container) / <alpha-value>)',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    :root {
+      --rgb-primary: 0 74 198; --rgb-primary-container: 219 225 255;
+      --rgb-on-primary: 255 255 255; --rgb-on-primary-container: 0 18 88;
+      --rgb-secondary: 80 95 118; --rgb-secondary-container: 208 225 251;
+      --rgb-on-secondary-container: 11 28 48;
+      --rgb-background: 250 248 255; --rgb-surface: 250 248 255;
+      --rgb-surface-container-lowest: 255 255 255; --rgb-surface-container-low: 243 243 254;
+      --rgb-surface-container: 237 237 249; --rgb-surface-container-high: 231 231 243;
+      --rgb-surface-container-highest: 225 226 237;
+      --rgb-on-surface: 25 27 35; --rgb-on-surface-variant: 67 70 85;
+      --rgb-outline: 115 118 134; --rgb-outline-variant: 195 198 215;
+      --rgb-error: 186 26 26; --rgb-error-container: 255 218 214;
+      --rgb-on-error: 255 255 255; --rgb-on-error-container: 147 0 10;
+      --rgb-success: 20 107 46; --rgb-success-container: 183 240 200;
+      --rgb-on-success-container: 0 33 9;
+      --rgb-tertiary: 148 55 0; --rgb-tertiary-container: 255 219 205;
+    }
+    html.dark {
+      --rgb-primary: 0 74 198; --rgb-primary-container: 30 58 110;
+      --rgb-on-primary-container: 219 225 255;
+      --rgb-secondary: 184 199 220; --rgb-secondary-container: 46 61 82;
+      --rgb-on-secondary-container: 208 225 251;
+      --rgb-background: 16 19 26; --rgb-surface: 16 19 26;
+      --rgb-surface-container-lowest: 23 26 34; --rgb-surface-container-low: 28 31 42;
+      --rgb-surface-container: 35 38 47; --rgb-surface-container-high: 43 46 58;
+      --rgb-surface-container-highest: 52 55 70;
+      --rgb-on-surface: 225 226 237; --rgb-on-surface-variant: 195 198 215;
+      --rgb-outline: 141 145 163; --rgb-outline-variant: 58 61 74;
+      --rgb-error-container: 109 26 22; --rgb-on-error-container: 255 218 214;
+      --rgb-success-container: 10 74 30; --rgb-on-success-container: 183 240 200;
+    }
+    html, body { margin: 0; padding: 0; min-height: 100%; overflow-x: hidden; }
+    * { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: rgb(var(--rgb-background)); color: rgb(var(--rgb-on-surface)); opacity: 0; transition: opacity .18s ease; }
+    body.ready { opacity: 1; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    ::selection { background: rgb(var(--rgb-primary)); color: #fff; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle; line-height: 1;
+    }
+    .icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    button, input, select, textarea { transition: all .2s ease; }
+    input:focus, select:focus { outline: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+    .page-fade { animation: fadeIn .3s cubic-bezier(.2,0,0,1); }
+    @keyframes pop { from { opacity: 0; transform: scale(.96) } to { opacity: 1; transform: scale(1) } }
+    .pop { animation: pop .16s ease-out; }
+    @media (min-width: 768px) {
+      #bottom-nav { max-width: 720px; left: 50% !important; transform: translateX(-50%) !important;
+        border-radius: 20px 20px 0 0; border-left: 1px solid rgb(var(--rgb-outline-variant));
+        border-right: 1px solid rgb(var(--rgb-outline-variant)); }
+    }
+    @media (min-width: 1024px) { #bottom-nav { max-width: 960px; } }
+    @media (min-width: 1280px) { #bottom-nav { max-width: 1120px; } }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed top-20 right-3 z-[100] space-y-2 w-[min(92vw,320px)]"></div>
+
+<script>
+/* ============================================================
+   DEMO DATA — semua data di file ini bersifat dummy
+   ============================================================ */
+function iso(daysAgo, h, m) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  d.setHours(h, m, 0, 0);
+  return d.toISOString();
+}
+
+const DB = {
+  // Urutan data sengaja: motor dulu, baru mobil (sama seperti tampilan daftar)
+  vehicles: [
+    { id:'v1', name:'Matic',  tipe:'motor', price_expres:25000, price_hidrolik:35000, created_at:iso(110,8,0) },
+    { id:'v2', name:'Sport',  tipe:'motor', price_expres:30000, price_hidrolik:45000, created_at:iso(100,8,0) },
+    { id:'v3', name:'Bebek',  tipe:'motor', price_expres:20000, price_hidrolik:30000, created_at:iso(90,8,0) },
+    { id:'v4', name:'SUV',    tipe:'mobil', price_expres:50000, price_hidrolik:75000, created_at:iso(180,8,0) },
+    { id:'v5', name:'Avanza', tipe:'mobil', price_expres:40000, price_hidrolik:60000, created_at:iso(170,8,0) },
+    { id:'v6', name:'Sedan',  tipe:'mobil', price_expres:40000, price_hidrolik:60000, created_at:iso(150,8,0) },
+    { id:'v7', name:'Pickup', tipe:'mobil', price_expres:55000, price_hidrolik:80000, created_at:iso(120,8,0) },
+  ],
+  staff: [
+    { id:'s1', nama:'Budi Santoso',    jabatan:'Operator', initials:'BS', color:'bg-primary',    status:'Aktif' },
+    { id:'s2', nama:'Agus Prasetyo',   jabatan:'Operator', initials:'AP', color:'bg-success',    status:'Aktif' },
+    { id:'s3', nama:'Rizky Ramadhan',  jabatan:'Operator', initials:'RR', color:'bg-amber-500',  status:'Aktif' },
+    { id:'s4', nama:'Dewi Anggraini',  jabatan:'Operator', initials:'DA', color:'bg-purple-500', status:'Aktif' },
+    { id:'s5', nama:'Sandi Pratama',   jabatan:'Operator', initials:'SP', color:'bg-cyan-500',   status:'Aktif' },
+  ],
+  transactions: [
+    { id:'t1',  plat:'B 1234 XYZ', model:'Avanza', type:'Avanza',   karyawan:'Budi Santoso, Agus Prasetyo', layanan:'Expres Wash',   bayar:'Tunai',    harga:40000,  status:'Proses',  tipe:'mobil', created_at:iso(0,9,15) },
+    { id:'t2',  plat:'D 3456 ABC', model:'Avanza', type:'Avanza',   karyawan:'Rizky Ramadhan',              layanan:'Hidrolik Wash', bayar:'QRIS',     harga:60000,  status:'Proses',  tipe:'mobil', created_at:iso(0,10,20) },
+    { id:'t3',  plat:'B 6789 KLM', model:'Matic',   type:'Scoopy',   karyawan:'Dewi Anggraini',              layanan:'Expres Wash',   bayar:'Tunai',    harga:25000,  status:'Selesai', tipe:'motor', created_at:iso(0,8,40) },
+    { id:'t4',  plat:'F 2211 PQR', model:'SUV',     type:'Fortuner', karyawan:'Budi Santoso',               layanan:'Hidrolik Wash', bayar:'Transfer', harga:75000,  status:'Selesai', tipe:'mobil', created_at:iso(0,11,5) },
+    { id:'t5',  plat:'B 9988 TUV', model:'Matic',   type:'NMAX',     karyawan:'Sandi Pratama',              layanan:'Expres Wash',   bayar:'QRIS',     harga:25000,  status:'Selesai', tipe:'motor', created_at:iso(0,13,30) },
+    { id:'t6',  plat:'B 4455 MNO', model:'Sedan',   type:'Civic',    karyawan:'Agus Prasetyo',              layanan:'Hidrolik Wash', bayar:'Tunai',    harga:60000,  status:'Selesai', tipe:'mobil', created_at:iso(1,15,10) },
+    { id:'t7',  plat:'D 1122 EFG', model:'Avanza',  type:'Avanza',   karyawan:'Rizky Ramadhan, Dewi Anggraini', layanan:'Expres Wash', bayar:'QRIS',  harga:40000,  status:'Selesai', tipe:'mobil', created_at:iso(1,10,45) },
+    { id:'t8',  plat:'B 7777 HIJ', model:'Bebek',   type:'Revo',     karyawan:'Dewi Anggraini',              layanan:'Expres Wash',   bayar:'Tunai',    harga:20000,  status:'Selesai', tipe:'motor', created_at:iso(2,9,20) },
+    { id:'t9',  plat:'B 3344 QRS', model:'Pickup',  type:'Triton',   karyawan:'Budi Santoso, Sandi Pratama', layanan:'Hidrolik Wash', bayar:'Transfer', harga:80000, status:'Selesai', tipe:'mobil', created_at:iso(3,14,0) },
+    { id:'t10', plat:'F 5566 KLM', model:'SUV',     type:'CR-V',     karyawan:'Agus Prasetyo',              layanan:'Expres Wash',   bayar:'Tunai',    harga:50000,  status:'Selesai', tipe:'mobil', created_at:iso(4,11,30) },
+    { id:'t11', plat:'B 8899 ZAB', model:'Sport',   type:'GTR',      karyawan:'Sandi Pratama',              layanan:'Hidrolik Wash', bayar:'QRIS',     harga:45000,  status:'Selesai', tipe:'motor', created_at:iso(5,16,15) },
+    { id:'t12', plat:'B 1010 CDE', model:'Avanza',  type:'Avanza',   karyawan:'Rizky Ramadhan',             layanan:'Expres Wash',   bayar:'Tunai',    harga:40000,  status:'Selesai', tipe:'mobil', created_at:iso(6,8,55) },
+    { id:'t13', plat:'D 2323 FGH', model:'SUV',     type:'Rav4',     karyawan:'Dewi Anggraini',             layanan:'Expres Wash',   bayar:'QRIS',     harga:50000,  status:'Selesai', tipe:'mobil', created_at:iso(8,10,10) },
+    { id:'t14', plat:'B 6565 IJK', model:'Sedan',   type:'Vios',     karyawan:'Budi Santoso',              layanan:'Hidrolik Wash', bayar:'Transfer', harga:60000,  status:'Selesai', tipe:'mobil', created_at:iso(12,13,25) },
+  ],
+  expenses: [
+    { id:'e1', nama_pengeluaran:'Beli sabun cuci',   kategori:'Sabun',        nominal:150000,  keterangan:'Stok bulanan',        created_at:iso(0,7,30) },
+    { id:'e2', nama_pengeluaran:'Bayar listrik PLN', kategori:'Operasional',  nominal:450000,  keterangan:'Tagihan bulan ini',   created_at:iso(1,12,0) },
+    { id:'e3', nama_pengeluaran:'Obat kaca & ban',   kategori:'Obat',         nominal:85000,   keterangan:'',                   created_at:iso(2,9,15) },
+    { id:'e4', nama_pengeluaran:'Gaji operator',     kategori:'Gaji',         nominal:1200000, keterangan:'Periode mingguan',     created_at:iso(3,17,0) },
+    { id:'e5', nama_pengeluaran:'Beli lap microfibers', kategori:'Perlengkapan', nominal:120000, keterangan:'12 pcs',           created_at:iso(5,10,40) },
+    { id:'e6', nama_pengeluaran:'Bensin mesin cuci', kategori:'Operasional',  nominal:200000,  keterangan:'',                   created_at:iso(7,14,20) },
+    { id:'e7', nama_pengeluaran:'Snack pelanggan',   kategori:'Lainnya',      nominal:45000,   keterangan:'Teh & kopi',          created_at:iso(9,8,10) },
+  ],
+};
+
+/* ============================================================
+   STATE & HELPERS
+   ============================================================ */
+const S = {
+  page: (location.hash || '#/').slice(1) || '/',
+  role: 'admin',
+  theme: localStorage.getItem('theme') === 'dark' ? 'dark' : 'light',
+  drawer: false,
+  collapsed: false,
+  chartRange: 'today',
+  toasts: [],
+  kSearch: '', kFilter: 'all',
+  pSearch: '', pKat: 'all',
+  salaryPeriod: 'today',
+  commission: 40,        // persentase gaji dari tiap transaksi (bisa diatur via modal)
+  commissionDraft: 40,
+  reportTab: 'transaksi',
+  laporanTab: 'report',
+  reportPreset: 'all',
+  reportCustomFrom: '', reportCustomTo: '',
+  reportType: 'all', reportModel: 'all', reportLayanan: 'all', reportSearch: '',
+  reportExpKat: 'all', reportExpSearch: '',
+  reportPage: 1, reportPerPage: 5,
+  reportFilterOpen: false,
+};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const isToday = (s) => new Date(s).toDateString() === new Date().toDateString();
+const timeOf = (s) => new Date(s).toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+const dateOf = (s) => new Date(s).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+const dayLabel = (s) => isToday(s) ? 'Hari Ini' : new Date(s).toLocaleDateString('id-ID', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+const uid = (p) => p + Date.now().toString(36);
+const isAdmin = () => S.role === 'admin';
+
+function toast(msg, ok = true) {
+  const id = Date.now() + Math.random();
+  S.toasts.push({ id, msg, ok });
+  renderToasts();
+  setTimeout(() => { S.toasts = S.toasts.filter((t) => t.id !== id); renderToasts(); }, 3200);
+}
+function renderToasts() {
+  $('#toast-root').innerHTML = S.toasts.map((t) => `
+    <div class="pop flex items-start gap-2.5 bg-surface-container-lowest border border-outline-variant shadow-xl rounded-xl px-3.5 py-3">
+      <span class="material-symbols-outlined text-[20px] ${t.ok ? 'text-success' : 'text-error'} icon-fill flex-shrink-0">${t.ok ? 'check_circle' : 'error'}</span>
+      <p class="text-[13px] font-medium text-on-surface flex-1 leading-snug">${esc(t.msg)}</p>
+      <button data-action="dismiss-toast" data-id="${t.id}" class="text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">close</span></button>
+    </div>`).join('');
+}
+
+const NAV = [
+  { href:'/', label:'Dashboard', short:'Beranda', icon:'dashboard', mobileIcon:'dashboard', section:'Utama' },
+  { href:'/Transaksi', label:'Transaksi', short:'Input', icon:'receipt_long', mobileIcon:'add_circle', section:'Utama' },
+  { href:'/Kendaraan', label:'Kendaraan', icon:'directions_car', section:'Data Master', roles:['admin'] },
+  { href:'/Karyawan', label:'Karyawan', icon:'people', mobileIcon:'badge', section:'Data Master', roles:['admin'] },
+  { href:'/Laporan', label:'Laporan', icon:'assessment', section:'Keuangan', roles:['admin'] },
+  { href:'/Pengeluaran', label:'Pengeluaran', icon:'payments', section:'Keuangan', roles:['admin'] },
+];
+const BOTTOM_ORDER = ['/', '/Kendaraan', '/Transaksi', '/Laporan', '/Karyawan'];
+const TITLES = {
+  '/':['Dashboard',['Home']], '/Transaksi':['Transaksi',['Home','Transaksi']],
+  '/Kendaraan':['Kendaraan',['Home','Kendaraan']], '/Karyawan':['Karyawan',['Home','Karyawan']],
+  '/Laporan':['Laporan',['Home','Laporan']], '/Pengeluaran':['Pengeluaran',['Home','Pengeluaran']],
+};
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+function renderShell() {
+  const meta = TITLES[S.page] || ['Halaman', ['Home','Halaman']];
+  $('#app').innerHTML = `
+    <header class="fixed top-0 inset-x-0 z-40 h-14 lg:h-16 flex items-center border-b border-outline-variant/30 bg-surface-container-lowest/80 backdrop-blur-xl">
+      <div class="w-full max-w-[1600px] mx-auto px-4 lg:px-6 xl:px-8 2xl:px-10 flex items-center justify-between gap-4 min-w-0 h-full">
+        <div class="flex items-center gap-3 min-w-0 h-full">
+          <button data-action="menu" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors shrink-0" aria-label="Buka menu">
+            <span class="material-symbols-outlined text-on-surface-variant text-[22px]">menu</span>
+          </button>
+          <div class="flex items-center gap-2.5 min-w-0 h-9">
+            <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shrink-0 shadow-sm shadow-primary/30">
+              <span class="material-symbols-outlined text-white text-[20px] icon-fill">local_car_wash</span>
+            </div>
+            <div class="flex flex-col justify-center leading-tight min-w-0 hidden min-[360px]:flex">
+              <span class="font-black text-[15px] text-primary tracking-tight leading-none truncate">Cuci Kendaraan</span>
+              <span class="font-medium text-[10px] text-on-surface-variant leading-none mt-0.5 truncate">Demo · data dummy</span>
+            </div>
+          </div>
+          <div class="hidden lg:flex flex-col justify-center min-w-0 h-full ml-3 pl-5 border-l border-outline-variant/30">
+            <h1 class="text-[15px] font-bold text-on-surface leading-none truncate">${meta[0]}</h1>
+            <nav class="flex items-center gap-1 text-[11px] leading-none mt-1">
+              ${meta[1].map((b,i) => `<span class="flex items-center gap-1">${i>0?'<span class="text-outline-variant mx-0.5">›</span>':''}<span class="${i===meta[1].length-1?'text-on-surface-variant font-semibold':'text-on-surface-variant/60'}">${b}</span></span>`).join('')}
+            </nav>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 lg:gap-2 shrink-0">
+          <button data-action="theme" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors" aria-label="Ganti tema">
+            <span class="material-symbols-outlined text-on-surface-variant text-[21px]">${S.theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+          </button>
+          <div class="relative">
+            <button data-action="profile" class="flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full hover:bg-surface-container transition-colors">
+              <span class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold shadow-sm">${isAdmin()?'AD':'GU'}</span>
+              <span class="hidden sm:inline material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+            </button>
+            <div id="profile-menu" class="hidden absolute right-0 mt-2 w-56 origin-top-right z-50">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-lg overflow-hidden pop">
+                <div class="px-4 pt-4 pb-3 flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-white text-base font-bold shadow-md">${isAdmin()?'AD':'GU'}</span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-on-surface truncate">${isAdmin()?'Administrator':'Guest'}</p>
+                    <p class="text-xs text-on-surface-variant capitalize mt-0.5">${S.role}</p>
+                  </div>
+                </div>
+                <div class="border-t border-outline-variant"></div>
+                ${isAdmin()?`<button data-action="password-modal" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-on-surface hover:bg-surface-container/50"><span class="material-symbols-outlined text-[20px]">lock</span> Ganti Password</button><div class="border-t border-outline-variant"></div>`:''}
+                <button data-action="toggle-role" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-on-surface hover:bg-surface-container/50"><span class="material-symbols-outlined text-[20px]">switch_account</span> Mode ${isAdmin()?'Guest':'Admin'}</button>
+                <div class="border-t border-outline-variant"></div>
+                <button data-action="logout" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-error hover:bg-error-container/20"><span class="material-symbols-outlined text-[20px]">logout</span> Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div data-action="close-drawer" class="fixed inset-0 z-40 transition-opacity duration-300 lg:hidden ${S.drawer?'opacity-100 pointer-events-auto':'opacity-0 pointer-events-none'}" style="background:rgba(0,0,0,.5)"></div>
+
+    <aside id="sidebar" class="fixed top-0 lg:top-16 bottom-0 bg-surface-container-lowest border-r border-outline-variant/20 z-50 lg:z-30 flex flex-col lg:shrink-0 shadow-xl lg:shadow-none transition-[width,transform] duration-300 ${S.drawer?'translate-x-0':'-translate-x-full lg:translate-x-0'} ${S.collapsed?'w-72 lg:w-[72px]':'w-72 lg:w-64'}">
+      <button data-action="collapse" class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center rounded-full border border-outline-variant/30 bg-surface-container-lowest shadow-sm text-on-surface-variant" aria-label="Ciutkan sidebar">
+        <span class="material-symbols-outlined text-[16px] transition-transform duration-300 ${S.collapsed?'rotate-180':''}">chevron_left</span>
+      </button>
+      <div class="flex lg:hidden items-center justify-end px-3 h-10 shrink-0 border-b border-outline-variant/20">
+        <button data-action="close-drawer" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container"><span class="material-symbols-outlined text-on-surface-variant">close</span></button>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden hide-scrollbar">
+        <div class="px-3 pt-3 pb-3">
+          <nav class="space-y-4">
+            ${navGroupsHTML()}
+          </nav>
+        </div>
+      </div>
+      <div class="shrink-0 border-t border-outline-variant/20 px-3 py-3 flex items-center ${S.collapsed?'lg:justify-center':'justify-between'}">
+        <span class="text-xs font-semibold text-on-surface-variant ${S.collapsed?'lg:hidden':''}">Tema</span>
+        <button data-action="theme" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container">
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]">${S.theme==='dark'?'light_mode':'dark_mode'}</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="main-wrap" class="pt-14 lg:pt-16 transition-[padding] duration-300 ${S.collapsed?'lg:pl-[72px]':'lg:pl-[256px]'}">
+      <main class="min-w-0 w-full">
+        <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-10 py-3 sm:py-4 lg:py-6 pb-28 lg:pb-8">
+          <div id="content" class="page-fade"></div>
+        </div>
+      </main>
+    </div>
+
+    <nav id="bottom-nav" class="md:hidden fixed z-40 bottom-4 w-[calc(100%-2rem)] max-w-lg h-16 bg-surface-container-lowest border border-outline-variant rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] backdrop-blur-sm">
+      <div class="grid h-full grid-cols-5 mx-auto">
+        ${BOTTOM_ORDER.map((href) => {
+          const it = NAV.find(n => n.href === href);
+          const active = S.page === href;
+          if (href === '/Transaksi') return `
+            <div class="flex items-center justify-center">
+              <button data-nav="${href}" class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30 transition-all ${active?'scale-110 ring-4 ring-primary/20':'hover:scale-105 active:scale-95'}">
+                <span class="material-symbols-outlined text-white text-[28px] icon-fill">${it.mobileIcon}</span>
+              </button>
+            </div>`;
+          return `
+            <button data-nav="${href}" class="flex items-center justify-center transition-colors ${active?'text-primary':'text-on-surface-variant'}">
+              <span class="material-symbols-outlined text-[26px] ${active?'icon-fill':''}">${it.mobileIcon||it.icon}</span>
+            </button>`;
+        }).join('')}
+      </div>
+    </nav>`;
+  applyShell();
+}
+function navGroupsHTML() {
+  const items = NAV.filter(n => !n.roles || n.roles.includes(S.role));
+  const groups = {};
+  items.forEach(n => (groups[n.section] ||= []).push(n));
+  return Object.entries(groups).map(([section, list]) => `
+    <div>
+      <div class="relative h-4 mb-1 px-2 flex items-center">
+        <p class="text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/50 whitespace-nowrap ${S.collapsed?'lg:opacity-0':''}">${section}</p>
+        <span class="absolute left-2 right-2 h-px bg-outline-variant/25 ${S.collapsed?'lg:opacity-100':'opacity-0'}"></span>
+      </div>
+      <div class="space-y-0.5">
+        ${list.map(n => {
+          const active = S.page === n.href;
+          return `<button data-nav="${n.href}" title="${n.label}" class="group relative w-full flex items-center h-9 px-2 rounded-xl text-[13px] font-medium ${S.collapsed?'lg:justify-center':''} ${active?'bg-primary text-white shadow-sm shadow-primary/20':'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'}">
+            <span class="w-9 h-9 shrink-0 flex items-center justify-center"><span class="material-symbols-outlined text-[19px] leading-none ${active?'icon-fill':''}">${n.icon}</span></span>
+            <span class="flex-1 min-w-0 truncate whitespace-nowrap leading-none ${S.collapsed?'lg:hidden':''}">${n.label}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+function applyShell() {
+  document.documentElement.classList.toggle('dark', S.theme === 'dark');
+  $$('[data-nav]').forEach(el => el.classList.toggle('text-primary', el.dataset.nav === S.page && !el.className.includes('bg-primary')));
+}
+function go(page) {
+  S.page = page;
+  S.drawer = false;
+  if (location.hash.slice(1) !== page) location.hash = page;
+  renderShell();
+  renderPage();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+function badge(status) {
+  if (status === 'Selesai') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-success-container text-success"><span class="material-symbols-outlined text-[11px] icon-fill">check_circle</span>${status}</span>`;
+  if (status === 'Proses') return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-secondary-container text-primary"><span class="material-symbols-outlined text-[11px]">autorenew</span>${status}</span>`;
+  return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary-container text-primary"><span class="material-symbols-outlined text-[11px]">schedule</span>${status}</span>`;
+}
+function vehicleIcon(tipe, size = '20px') {
+  return `<span class="material-symbols-outlined text-[${size}] icon-fill ${tipe==='mobil'?'text-primary':'text-error'}">${tipe==='mobil'?'directions_car':'motorcycle'}</span>`;
+}
+function sectionTitle(icon, label, right = '') {
+  return `<div class="flex items-center justify-between gap-2 mb-3">
+    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">${icon}</span><h4 class="text-sm font-bold text-on-surface">${label}</h4></div>
+    ${right}
+  </div>`;
+}
+function openModal(html) { $('#modal-root').innerHTML = html; }
+function closeModal() { $('#modal-root').innerHTML = ''; }
+
+/* ============================================================
+   PAGE: DASHBOARD
+   ============================================================ */
+function todayTx() { return DB.transactions.filter(t => isToday(t.created_at)); }
+function chartData() {
+  if (S.chartRange === 'today') {
+    const vals = [0,0,0,0,0,0,45000,160000,230000,185000,90000,120000,210000,265000,140000,95000,40000,0,0,0,0,0,0,0];
+    return { labels: vals.map((_,i)=>String(i).padStart(2,'0')), values: vals, dates: vals.map((_,i)=>String(i).padStart(2,'0')+':00') };
+  }
+  if (S.chartRange === 'week') {
+    const days = Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d;});
+    return { labels: days.map(d=>d.toLocaleDateString('id-ID',{weekday:'short'})), values:[420,610,380,750,530,880,495].map(v=>v*1000), dates: days.map(d=>dateOf(d.toISOString())) };
+  }
+  const months = ['Jun','Jul','Agu','Sep','Okt','Nov'];
+  return { labels: months, values:[11800000,14200000,9800000,16400000,13900000,18750000], dates:['Juni 2026','Juli 2026','Agustus 2026','September 2026','Oktober 2026','November 2026'] };
+}
+function drawChart() {
+  const cv = $('#trend-chart'); if (!cv) return;
+  const wrap = cv.parentElement, W = wrap.clientWidth || 320, H = 190, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  cv.style.width = W+'px'; cv.style.height = H+'px';
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const d = chartData(), sv = d.values;
+  const pad = {top:16,right:14,bottom:32,left:14}, cw = W-pad.left-pad.right, ch = H-pad.top-pad.bottom;
+  const mx = Math.max(...sv), mn = Math.min(...sv), minV = mx===0?0:mn*.85, maxV = mx===0?1:mx*1.06, rg = maxV-minV||1;
+  const X = i => sv.length===1?pad.left+cw/2:pad.left+(i/(sv.length-1))*cw;
+  const Y = v => pad.top+ch-((v-minV)/rg)*ch;
+  const dark = document.documentElement.classList.contains('dark');
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = dark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)'; ctx.lineWidth=.5;
+  for(let i=0;i<=4;i++){ const y=pad.top+(ch/4)*i; ctx.beginPath(); ctx.moveTo(pad.left,y); ctx.lineTo(W-pad.right,y); ctx.stroke(); }
+  ctx.beginPath(); sv.forEach((v,i)=> i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.lineTo(X(sv.length-1),pad.top+ch); ctx.lineTo(X(0),pad.top+ch); ctx.closePath();
+  const g = ctx.createLinearGradient(0,pad.top,0,pad.top+ch); g.addColorStop(0,'rgba(26,86,240,.13)'); g.addColorStop(1,'rgba(26,86,240,0)'); ctx.fillStyle=g; ctx.fill();
+  ctx.beginPath(); sv.forEach((v,i)=> i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.strokeStyle='#1a56f0'; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
+  ctx.font='10px system-ui, sans-serif'; ctx.textAlign='center'; ctx.fillStyle=dark?'#c3c6d7':'#898781';
+  const step = Math.max(1,Math.ceil(d.labels.length/14));
+  d.labels.forEach((l,i)=>{ if(i%step===0) ctx.fillText(l,X(i),H-8); });
+  const peak = sv.indexOf(mx);
+  sv.forEach((v,i)=>{ if(i===peak)return; ctx.beginPath(); ctx.arc(X(i),Y(v),v>0?3:2,0,Math.PI*2); ctx.fillStyle=v>0?'#1a56f0':(dark?'rgba(255,255,255,.25)':'rgba(0,0,0,.18)'); ctx.fill(); });
+  ctx.beginPath(); ctx.arc(X(peak),Y(mx),4,0,Math.PI*2); ctx.fillStyle='#1a56f0'; ctx.fill();
+  ctx.beginPath(); ctx.arc(X(peak),Y(mx),7,0,Math.PI*2); ctx.strokeStyle='#1a56f0'; ctx.lineWidth=1.5; ctx.stroke();
+}
+function pageDashboard() {
+  const txs = todayTx(), revenue = txs.reduce((s,t)=>s+t.harga,0);
+  const expensesToday = DB.expenses.filter(e=>isToday(e.created_at));
+  const expTotal = expensesToday.reduce((s,e)=>s+e.nominal,0);
+  const queue = DB.transactions.filter(t=>t.status==='Proses').slice(0,3);
+  const recent = [...DB.transactions].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,4);
+  const d = chartData(), peak = Math.max(...d.values), peakI = d.values.indexOf(peak);
+  const now = new Date();
+  const rangeLabel = S.chartRange==='today'?'Hari Ini':S.chartRange==='week'?'7 Hari':'Semua';
+
+  return `
+  <div class="space-y-4 lg:space-y-6">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="text-[22px] font-extrabold text-on-surface leading-tight">Halo, ${isAdmin()?'Administrator':'Guest'} 👋</h2>
+        <p class="text-sm text-on-surface-variant font-medium mt-0.5">Ringkasan bisnis hari ini</p>
+      </div>
+      <div class="text-right flex-shrink-0">
+        <p class="text-[11px] text-on-surface-variant">${now.toLocaleDateString('id-ID',{weekday:'long'})}</p>
+        <p class="text-xs font-bold text-on-surface">${now.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</p>
+        <p class="text-[10px] text-primary font-semibold mt-1">data dummy</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4 xl:gap-5">
+      <div class="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/80 rounded-2xl p-4 text-white shadow-lg shadow-primary/20">
+        <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-white/10"></div>
+        <div class="relative">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center mb-3"><span class="material-symbols-outlined text-white text-[18px] icon-fill">account_balance_wallet</span></div>
+          <p class="text-[10px] text-white/70 font-bold uppercase tracking-wider">Pendapatan hari ini</p>
+          <h3 class="text-xl font-extrabold mt-0.5">${rp(revenue)}</h3>
+          <p class="text-[11px] text-white/60 mt-1">${txs.length} transaksi</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+        <div class="w-9 h-9 rounded-xl bg-secondary-container flex items-center justify-center mb-3"><span class="material-symbols-outlined text-primary text-[18px] icon-fill">directions_car</span></div>
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Kendaraan</p>
+        <h3 class="text-xl font-extrabold mt-0.5 text-on-surface">${txs.length}</h3>
+        <p class="text-[11px] text-on-surface-variant mt-1">Dicuci hari ini</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 flex flex-col">
+        <div class="flex items-start justify-between mb-3">
+          <div class="w-9 h-9 rounded-xl bg-error-container flex items-center justify-center"><span class="material-symbols-outlined text-error text-[18px] icon-fill">trending_down</span></div>
+          <button data-nav="/Pengeluaran" class="w-7 h-7 rounded-lg bg-error-container flex items-center justify-center"><span class="material-symbols-outlined text-error text-[16px]">add</span></button>
+        </div>
+        <p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Pengeluaran hari ini</p>
+        <h3 class="text-xl font-extrabold mt-0.5 text-error">${rp(expTotal)}</h3>
+        <div class="mt-3 space-y-2 flex-1">
+          ${expensesToday.slice(0,3).map(e=>`<div class="flex justify-between items-start text-xs gap-2">
+            <div class="min-w-0"><p class="text-on-surface truncate font-medium">${esc(e.nama_pengeluaran)}</p><p class="text-[10px] text-on-surface-variant">${dateOf(e.created_at)}</p></div>
+            <span class="font-semibold text-error whitespace-nowrap text-[11px]">${rp(e.nominal)}</span>
+          </div>`).join('') || '<p class="text-xs text-on-surface-variant">Belum ada pengeluaran</p>'}
+        </div>
+        <button data-nav="/Pengeluaran" class="mt-3 text-center text-[11px] font-bold text-error hover:underline">Lihat semua →</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 xl:gap-6">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+        ${sectionTitle('pending_actions','Antrian Aktif', isAdmin()?`<button data-nav="/Transaksi" class="text-xs font-semibold text-primary flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">add</span> Tambah</button>`:`<span class="text-[11px] text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full font-semibold">${queue.length} item</span>`)}
+        <div class="divide-y divide-outline-variant/50">
+          ${queue.map(t=>`
+            <div class="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${t.tipe==='mobil'?'bg-secondary-container':'bg-error-container'}">${vehicleIcon(t.tipe,'17px')}</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-on-surface truncate">${esc(t.plat)} · ${esc(t.model)}</p>
+                ${t.type?`<p class="text-[11px] text-primary font-medium truncate">· ${esc(t.type)}</p>`:''}
+                <p class="text-[11px] text-on-surface-variant truncate">${esc(t.karyawan.split(',')[0].trim())} · ${timeOf(t.created_at)}</p>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                ${badge(t.status)}
+                ${isAdmin()?`<button data-action="finish" data-id="${t.id}" class="w-7 h-7 flex items-center justify-center rounded-full bg-primary hover:bg-primary/90 active:scale-90 transition-all" title="Tandai selesai"><span class="material-symbols-outlined text-white text-[14px]">arrow_forward_ios</span></button>`:''}
+              </div>
+            </div>`).join('') || `<div class="text-center py-6"><span class="material-symbols-outlined text-[32px] text-on-surface-variant/40">task_alt</span><p class="text-xs text-on-surface-variant mt-1">Tidak ada antrian</p></div>`}
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+        ${sectionTitle('trending_up','Tren Pendapatan', `<div class="relative">
+          <button data-action="chart-menu" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-xs font-semibold hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[14px]">calendar_month</span><span class="max-w-[100px] truncate">${rangeLabel}</span><span class="material-symbols-outlined text-[14px]">expand_more</span>
+          </button>
+          <div id="chart-menu" class="hidden absolute right-0 top-full mt-1.5 z-30 w-48 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl py-1 pop">
+            ${[['today','Hari Ini','today'],['week','7 Hari Terakhir','date_range'],['all','Semua','all_inclusive']].map(o=>`<button data-action="chart-range" data-value="${o[0]}" class="w-full flex items-center gap-2 text-left px-3 py-2 text-sm hover:bg-surface-container-highest ${S.chartRange===o[0]?'bg-primary-container text-primary font-semibold':'text-on-surface'}"><span class="material-symbols-outlined text-[16px]">${o[2]}</span>${o[1]}</button>`).join('')}
+          </div>
+        </div>`)}
+        <div>
+          <div class="flex items-end justify-between mb-2">
+            <div class="min-w-0">
+              <p class="text-xl font-extrabold text-on-surface truncate">${rp(peak)}</p>
+              <p class="text-[11px] text-on-surface-variant mt-0.5 truncate">${d.dates[peakI] || 'Belum ada data'}${S.chartRange!=='today'?' — pendapatan tertinggi':''}</p>
+            </div>
+          </div>
+          <div class="relative w-full h-[190px]"><canvas id="trend-chart" class="block" role="img" aria-label="Grafik tren pendapatan"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+      ${sectionTitle('history','Aktivitas Terbaru', `<button data-nav="/Laporan" class="text-xs font-semibold text-primary">Lihat semua</button>`)}
+      <div class="divide-y divide-outline-variant/50">
+        ${recent.map(t=>`
+          <div class="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${t.status==='Selesai'?'bg-success-container':'bg-secondary-container'}">
+              <span class="material-symbols-outlined text-[17px] icon-fill ${t.status==='Selesai'?'text-success':'text-primary'}">${t.status==='Selesai'?'check_circle':'autorenew'}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold text-on-surface truncate">${esc(t.model)} ${t.status==='Selesai'?'selesai':'diproses'}</p>
+              ${t.type?`<p class="text-[11px] text-primary font-medium truncate">· ${esc(t.type)}</p>`:''}
+              <p class="text-[11px] text-on-surface-variant truncate">${timeOf(t.created_at)} · ${esc(t.karyawan.split(',')[0].trim())} · ${rp(t.harga)}</p>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   PAGE: TRANSAKSI
+   ============================================================ */
+const TFORM = { plate:'', tipe:'mobil', model:'', type:'', layanan:'expres', operators:[], bayar:'tunai' };
+function priceOf(model, layanan) {
+  const v = DB.vehicles.find(v => v.name === model);
+  if (!v) return 0;
+  return layanan === 'expres' ? v.price_expres : v.price_hidrolik;
+}
+function formatPlate(raw) {
+  const c = raw.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  const a = c.match(/^[A-Z]*/)?.[0]||'', b = c.slice(a.length).match(/^[0-9]*/)?.[0]||'', e = c.slice(a.length+b.length).match(/^[A-Z]*/)?.[0]||'';
+  return a.slice(0,2) + (b?` ${b.slice(0,4)}`:'') + (e?` ${e.slice(0,3)}`:'');
+}
+function pageTransaksi() {
+  const models = DB.vehicles.filter(v=>v.tipe===TFORM.tipe);
+  const operators = DB.staff.filter(s=>s.jabatan==='Operator');
+  const total = priceOf(TFORM.model, TFORM.layanan);
+  const cars = operators.filter(o=>TFORM.operators.includes(o.nama));
+  const recognized = DB.transactions.find(t=>formatPlate(t.plat)===formatPlate(TFORM.plate)&&formatPlate(TFORM.plate).length>=3);
+
+  return `
+  <div class="w-full space-y-5">
+    ${!isAdmin()?`<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3 flex items-center gap-2 text-amber-700 text-sm"><span class="material-symbols-outlined text-[20px]">visibility</span><span class="font-medium">Mode Tampilan</span><span>— Anda hanya dapat melihat data.</span></div>`:''}
+    <div><h2 class="text-[22px] font-extrabold text-on-surface">Input Transaksi</h2><p class="text-sm text-on-surface-variant font-medium mt-0.5">Catat kendaraan masuk</p></div>
+
+    <form data-form="transaksi" class="space-y-5">
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Nomor Plat</label>
+        <input type="text" placeholder="B 1234 XYZ" value="${esc(formatPlate(TFORM.plate))}" data-field="plate" ${isAdmin()?'':'disabled'} class="w-full h-14 px-4 bg-surface-container-lowest border-2 border-outline-variant rounded-xl text-xl font-extrabold tracking-[0.05em] uppercase focus:border-primary transition-colors disabled:opacity-60" />
+        ${recognized?`<div class="flex items-center gap-2.5 px-3 py-2.5 bg-success-container/50 border border-success/30 rounded-xl">
+          <span class="material-symbols-outlined text-success text-[20px] icon-fill flex-shrink-0">check_circle</span>
+          <div class="flex-1 min-w-0"><p class="text-xs font-bold text-on-surface truncate">Plat dikenali — ${esc(recognized.model)}${recognized.type?` · ${esc(recognized.type)}`:''}</p>
+          <p class="text-[11px] text-on-surface-variant truncate">${recognized.tipe==='mobil'?'Mobil':'Motor'} · cuci terakhir ${dateOf(recognized.created_at)}</p></div>
+        </div>`:''}
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Jenis Kendaraan</label>
+        <div class="grid grid-cols-2 gap-3 p-1 bg-surface-container rounded-2xl">
+          ${['mobil','motor'].map(t=>`<button type="button" data-action="tx-tipe" data-value="${t}" class="flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm transition-all ${TFORM.tipe===t?'bg-primary text-white shadow-md shadow-primary/20':'text-on-surface-variant hover:bg-surface-container-high'} ${isAdmin()?'':'cursor-not-allowed opacity-70'}">
+            <span class="material-symbols-outlined text-[20px]">${t==='mobil'?'directions_car':'motorcycle'}</span>${t==='mobil'?'Mobil':'Motor'}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Model</label>
+        <div class="flex flex-wrap gap-2">
+          ${models.map(m=>`<button type="button" data-action="tx-model" data-value="${esc(m.name)}" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all ${TFORM.model===m.name?'bg-primary text-white shadow-md shadow-primary/20':'bg-surface-container border border-outline-variant text-on-surface-variant hover:bg-surface-container-high'}">${esc(m.name)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Tipe / Merk Kendaraan</label>
+        <input type="text" placeholder="${TFORM.tipe==='mobil'?'Contoh: Innova, Avanza, Xpander':'Contoh: Scoopy, Vario, NMAX'}" value="${esc(TFORM.type)}" data-field="type" maxlength="50" ${isAdmin()?'':'disabled'} class="w-full h-12 px-4 bg-surface-container-lowest border-2 border-outline-variant rounded-xl text-sm font-medium focus:border-primary disabled:opacity-60" />
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Layanan</label>
+        ${[['expres','Expres Wash','Cuci cepat + kering'],['hidrolik','Hidrolik Wash','Cuci dengan hidrolik + poles']].map(l=>`
+          <label class="flex items-center gap-3 p-3 bg-surface-container-lowest border-2 rounded-xl cursor-pointer ${TFORM.layanan===l[0]?'border-primary bg-primary/5':'border-outline-variant hover:border-primary/40'} ${isAdmin()?'':'cursor-not-allowed opacity-70'}">
+            <input type="radio" name="layanan" ${TFORM.layanan===l[0]?'checked':''} ${isAdmin()?'':'disabled'} data-action="tx-layanan" data-value="${l[0]}" class="w-4 h-4 accent-primary" />
+            <div class="flex-1"><p class="text-sm font-semibold text-on-surface">${l[1]}</p><p class="text-xs text-on-surface-variant">${l[2]}</p></div>
+            <span class="text-sm font-bold text-primary">${rp(priceOf(TFORM.model,l[0]))}</span>
+          </label>`).join('')}
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Operator</label>
+        <div class="relative">
+          <button type="button" data-action="op-toggle" class="w-full min-h-[52px] px-4 py-2 bg-surface-container-lowest border-2 border-outline-variant rounded-xl flex items-center flex-wrap gap-1.5 text-left ${isAdmin()?'':'opacity-70'}">
+            ${cars.length?cars.map(o=>`<span class="inline-flex items-center gap-0.5 px-2.5 py-0.5 bg-primary/10 text-primary rounded-full text-sm font-medium">${esc(o.nama)}${isAdmin()&&TFORM.tipe==='mobil'?`<span data-action="op-remove" data-value="${esc(o.nama)}" class="w-4 h-4 rounded-full hover:bg-primary/20 flex items-center justify-center"><span class="material-symbols-outlined text-[14px]">close</span></span>`:''}</span>`).join(''):'<span class="text-on-surface-variant text-sm">Pilih operator...</span>'}
+            <span class="ml-auto text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">expand_more</span></span>
+          </button>
+          <div id="op-menu" class="hidden absolute z-10 w-full mt-1 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg max-h-60 overflow-y-auto py-1.5">
+            ${operators.map(o=>`<label class="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-container cursor-pointer"><input type="${TFORM.tipe==='motor'?'radio':'checkbox'}" data-action="op-check" data-value="${esc(o.nama)}" ${TFORM.operators.includes(o.nama)?'checked':''} class="w-4 h-4 accent-primary" /><span class="text-sm font-medium text-on-surface">${esc(o.nama)}</span></label>`).join('')}
+          </div>
+        </div>
+        <div class="flex justify-between items-center mt-1">
+          <p class="text-xs text-on-surface-variant">${cars.length?`${cars.length} operator dipilih`:'Belum ada operator dipilih'}</p>
+          <span class="text-[11px] text-primary font-semibold bg-primary/10 px-2 py-0.5 rounded-full">${TFORM.tipe==='motor'?'Pilih 1 operator':'Pilih banyak operator'}</span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Metode Bayar</label>
+        <div class="grid grid-cols-3 gap-2">
+          ${[['tunai','Tunai','payments'],['qris','QRIS','qr_code_scanner'],['transfer','Transfer','account_balance']].map(b=>`
+            <label class="flex flex-col items-center gap-1.5 p-3 border-2 rounded-xl cursor-pointer text-center ${TFORM.bayar===b[0]?'bg-primary-container border-primary':'bg-surface-container-lowest border-outline-variant'} ${isAdmin()?'':'opacity-70'}">
+              <input type="radio" name="bayar" ${TFORM.bayar===b[0]?'checked':''} ${isAdmin()?'':'disabled'} data-action="tx-bayar" data-value="${b[0]}" class="hidden" />
+              <span class="material-symbols-outlined text-[22px] ${TFORM.bayar===b[0]?'text-primary icon-fill':'text-on-surface-variant'}">${b[2]}</span>
+              <span class="text-xs ${TFORM.bayar===b[0]?'font-semibold text-primary':'font-medium text-on-surface-variant'}">${b[1]}</span>
+            </label>`).join('')}
+        </div>
+      </div>
+
+      <div class="bg-primary/5 border border-primary/20 rounded-2xl p-4">
+        <div class="flex justify-between items-center">
+          <div><p class="text-xs text-on-surface-variant font-semibold uppercase tracking-wide">Total</p><h3 class="text-2xl font-extrabold text-primary mt-0.5">${rp(total)}</h3></div>
+          <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 flex-shrink-0"><span class="material-symbols-outlined text-white icon-fill">sell</span></div>
+        </div>
+      </div>
+
+      <button type="submit" ${isAdmin()?'':'disabled'} class="w-full h-14 bg-primary text-white rounded-2xl font-bold text-base shadow-lg shadow-primary/30 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50">
+        <span class="material-symbols-outlined text-[20px] icon-fill">${isAdmin()?'save':'visibility'}</span>${isAdmin()?'Simpan Transaksi':'Hanya Tampilan'}
+      </button>
+    </form>
+  </div>`;
+}
+
+/* ============================================================
+   PAGE: KENDARAAN (dengan fitur edit)
+   ============================================================ */
+const KFORM = { name:'', tipe:'motor', expres:'', hidrolik:'' };
+function formatRupiahInput(v) { const d = v.replace(/\D/g,''); return d ? parseInt(d,10).toLocaleString('id-ID') : ''; }
+function parseRupiahInput(v) { const d = v.replace(/\D/g,''); return d ? parseInt(d,10) : NaN; }
+function vehicleRows() {
+  return DB.vehicles.filter(v => {
+    if (S.kFilter !== 'all' && v.tipe !== S.kFilter) return false;
+    if (S.kSearch.trim() && !v.name.toLowerCase().includes(S.kSearch.toLowerCase())) return false;
+    return true;
+  // Motor lebih dulu, baru mobil — masing-masing diurutkan oleh nama
+  }).sort((a,b)=> a.tipe===b.tipe ? a.name.localeCompare(b.name) : (a.tipe==='motor' ? -1 : 1));
+}
+function vehicleListHTML() {
+  const rows = vehicleRows();
+  if (!rows.length) return `<div class="text-center py-12 text-on-surface-variant"><span class="material-symbols-outlined text-[44px] opacity-30 block mb-2">directions_car</span><p class="text-sm font-medium">${DB.vehicles.length===0?'Belum ada model kendaraan':'Tidak ada yang cocok'}</p></div>`;
+  return `<div class="space-y-2">${rows.map(v=>`
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 flex items-center gap-3 hover:border-primary/40 transition-colors">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${v.tipe==='mobil'?'bg-secondary-container':'bg-error-container'}">${vehicleIcon(v.tipe)}</div>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-bold text-on-surface truncate">${esc(v.name)}</p>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant mt-0.5 flex-wrap">
+          <span class="font-semibold text-primary">${v.price_expres.toLocaleString('id-ID')}</span><span class="text-outline">/</span>
+          <span class="font-semibold text-primary">${v.price_hidrolik.toLocaleString('id-ID')}</span><span class="text-[10px] text-outline">expres / hidrolik</span>
+        </div>
+      </div>
+      ${isAdmin()?`<div class="flex items-center gap-1 flex-shrink-0">
+        <button data-action="vehicle-edit" data-id="${v.id}" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary-container/40 hover:text-primary transition-colors" aria-label="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+        <button data-action="vehicle-delete" data-id="${v.id}" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container/40 hover:text-error transition-colors" aria-label="Hapus"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+      </div>`:''}
+    </div>`).join('')}</div>`;
+}
+function pageKendaraan() {
+  return `
+  <div class="w-full space-y-5">
+    <div><h2 class="text-[22px] font-extrabold text-on-surface">Data Kendaraan</h2><p class="text-sm text-on-surface-variant font-medium mt-0.5">Kelola daftar kendaraan dan harga</p></div>
+
+    ${isAdmin()?`<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+      <h4 class="text-sm font-bold text-on-surface mb-4">Tambah Model</h4>
+      <form data-form="vehicle-add" class="space-y-3">
+        <input type="text" placeholder="Nama model (contoh: Matic, SUV, Avanza)" value="${esc(KFORM.name)}" data-field="name" class="w-full h-12 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm font-medium focus:border-primary" />
+        <div class="grid grid-cols-2 gap-2">
+          ${['motor','mobil'].map(t=>`<button type="button" data-action="k-tipe" data-value="${t}" class="h-11 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${KFORM.tipe===t?'bg-primary text-white shadow-md shadow-primary/20':'bg-surface-container border border-outline-variant text-on-surface-variant'}"><span class="material-symbols-outlined text-[18px]">${t==='mobil'?'directions_car':'motorcycle'}</span>${t==='mobil'?'Mobil':'Motor'}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          ${[['expres','Expres'],['hidrolik','Hidrolik']].map(f=>`<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant">Rp</span><input type="text" inputMode="numeric" placeholder="${f[1]}" value="${esc(KFORM[f[0]])}" data-field="${f[0]}" class="w-full h-11 pl-9 pr-3 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold focus:border-primary" /></div>`).join('')}
+        </div>
+        <button type="submit" class="w-full h-11 bg-primary text-white rounded-xl font-bold text-sm shadow-md shadow-primary/20 active:scale-95 flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[18px]">add</span> Tambah</button>
+      </form>
+    </div>`:''}
+
+    <div class="space-y-2">
+      <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+        <input type="text" placeholder="Cari nama model..." value="${esc(S.kSearch)}" data-field="k-search" class="w-full h-11 pl-10 pr-3 bg-surface-container border border-outline-variant rounded-xl text-sm font-medium focus:border-primary" />
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-1.5">${['all','motor','mobil'].map(t=>`<button data-action="k-filter" data-value="${t}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${S.kFilter===t?'bg-primary text-white':'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">${t==='all'?'Semua':t==='mobil'?'Mobil':'Motor'}</button>`).join('')}</div>
+        <span id="k-count" class="text-[11px] text-on-surface-variant font-medium">${vehicleRows().length} model</span>
+      </div>
+    </div>
+
+    <div id="vehicle-list">${vehicleListHTML()}</div>
+  </div>`;
+}
+function editVehicleModal(id) {
+  const v = DB.vehicles.find(x=>x.id===id); if (!v) return;
+  openModal(`<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" data-action="modal-backdrop">
+    <div class="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl overflow-hidden pop">
+      <form data-form="vehicle-edit" data-id="${v.id}" class="space-y-3 p-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-primary text-[22px] icon-fill">edit</span></div>
+          <div><h3 class="text-base font-bold text-on-surface">Edit Kendaraan</h3><p class="text-xs text-on-surface-variant">Ubah data model dan harganya</p></div>
+        </div>
+        <input type="text" data-field="name" value="${esc(v.name)}" class="w-full h-12 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm font-medium focus:border-primary" />
+        <div class="grid grid-cols-2 gap-2">
+          ${['motor','mobil'].map(t=>`<button type="button" data-action="e-tipe" data-value="${t}" class="h-11 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${v.tipe===t?'bg-primary text-white shadow-md shadow-primary/20':'bg-surface-container border border-outline-variant text-on-surface-variant'}"><span class="material-symbols-outlined text-[18px]">${t==='mobil'?'directions_car':'motorcycle'}</span>${t==='mobil'?'Mobil':'Motor'}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          ${[['price_expres','Expres',v.price_expres],['price_hidrolik','Hidrolik',v.price_hidrolik]].map(f=>`<div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-on-surface-variant">Rp</span><input type="text" inputMode="numeric" data-field="${f[0]}" value="${formatRupiahInput(String(f[2]))}" class="w-full h-11 pl-9 pr-3 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold focus:border-primary" /></div>`).join('')}
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" data-action="close-modal" class="flex-1 h-11 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold text-on-surface-variant">Batal</button>
+          <button type="submit" class="flex-1 h-11 bg-primary text-white rounded-xl font-bold text-sm shadow-md shadow-primary/20 flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">save</span> Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>`);
+}
+
+/* ============================================================
+   PAGE: KARYawan / GAJI
+   ============================================================ */
+function salaryData() {
+  const now = new Date(), start = new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  let from = start;
+  if (S.salaryPeriod==='7d') from -= 6*86400000;
+  if (S.salaryPeriod==='30d') from -= 29*86400000;
+  if (S.salaryPeriod==='all') from = -Infinity;
+  const txs = DB.transactions.filter(t=>new Date(t.created_at).getTime()>=from);
+  return DB.staff.filter(s=>s.jabatan==='Operator').map(op=>{
+    const details = [];
+    txs.forEach(t=>{
+      const names = t.karyawan.split(',').map(n=>n.trim());
+      if (!names.includes(op.nama)) return;
+      details.push({ tanggal:t.created_at, harga:t.harga, komisi:Math.floor(t.harga*(S.commission/100)/names.length), rekan:names.filter(n=>n!==op.nama), jenis:t.type||t.model, bareng:names.length>1, jumlah:names.length });
+    });
+    details.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+    return { ...op, details, totalGaji:details.reduce((s,d)=>s+d.komisi,0), totalHarga:details.reduce((s,d)=>s+d.harga,0), totalCuci:details.length, sendiri:details.filter(d=>!d.bareng).length, barengan:details.filter(d=>d.bareng).length };
+  }).sort((a,b)=>b.totalGaji-a.totalGaji);
+}
+function pageKaryawan() {
+  const rows = salaryData(), total = rows.reduce((s,r)=>s+r.totalGaji,0);
+  const label = {today:'Hari Ini','7d':'7 Hari','30d':'30 Hari',all:'Semua'}[S.salaryPeriod];
+  return `
+  <div class="w-full space-y-5">
+    <div class="flex items-start justify-between gap-3">
+      <div><h2 class="text-[22px] font-extrabold text-on-surface">Operator &amp; Gaji</h2><p class="text-sm text-on-surface-variant font-medium mt-0.5">${DB.staff.filter(s=>s.jabatan==='Operator').length} operator</p></div>
+      ${isAdmin()?`<button data-action="staff-form" class="flex items-center gap-1.5 bg-primary text-white px-3 py-2 rounded-xl text-xs font-semibold shadow-md shadow-primary/20 active:scale-95"><span class="material-symbols-outlined text-[16px]">add</span> Tambah</button>`:''}
+    </div>
+
+    <div class="relative overflow-hidden bg-gradient-to-br from-success via-success to-success/80 rounded-2xl p-5 shadow-lg shadow-success/20 text-white">
+      <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/10"></div>
+      <div class="absolute -right-2 -bottom-8 w-24 h-24 rounded-full bg-white/5"></div>
+      <div class="relative">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2 opacity-90"><span class="material-symbols-outlined text-[16px]">payments</span><p class="text-[11px] font-semibold uppercase tracking-wider">Total Gaji · ${label}</p></div>
+          <button data-action="commission-modal" class="flex-shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-bold transition-colors"><span class="material-symbols-outlined text-[14px]">tune</span> Atur Gaji</button>
+        </div>
+        <p class="text-3xl font-extrabold mt-1.5 tracking-tight">${rp(total)}</p>
+        <div class="flex items-center gap-3 mt-3 text-[11px] font-medium opacity-90">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">receipt_long</span> ${rows.reduce((s,r)=>s+r.totalCuci,0)} transaksi</span>
+          <span class="w-1 h-1 rounded-full bg-white/60"></span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">group</span> ${rows.length} operator</span>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/20 flex items-start gap-1.5 text-[11px] leading-snug text-white/85">
+          <span class="material-symbols-outlined text-[14px] icon-fill flex-shrink-0">info</span>
+          <span>Gaji dihitung <b>${S.commission}%</b> dari harga tiap transaksi, lalu dibagi rata ke operator yang ikut mengerjakan. Atur persentase lewat tombol <b>Atur Gaji</b>.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3 space-y-3">
+      <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold uppercase tracking-wide text-on-surface-variant">Periode</span><span class="text-[10px] text-on-surface-variant">komisi ${S.commission}% per transaksi</span></div>
+      <div class="flex gap-2 overflow-x-auto pb-1 hide-scrollbar -mx-1 px-1">
+        ${[['today','Hari Ini','today'],['7d','7 Hari','date_range'],['30d','30 Hari','calendar_month'],['all','Semua','all_inclusive']].map(p=>`<button data-action="salary-period" data-value="${p[0]}" class="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${S.salaryPeriod===p[0]?'bg-primary text-white shadow-sm shadow-primary/30':'bg-surface-container text-on-surface-variant hover:bg-surface-container-high border border-outline-variant'}"><span class="material-symbols-outlined text-[15px]">${p[2]}</span>${p[1]}</button>`).join('')}
+      </div>
+    </div>
+
+    ${isAdmin()&&S.staffForm?`<form data-form="staff-add" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 space-y-4">
+      <input type="text" data-field="nama" placeholder="Nama operator" class="w-full h-12 px-4 bg-surface-container-lowest border-2 border-outline-variant rounded-xl text-sm font-medium focus:border-primary" />
+      <div class="flex gap-2"><button type="submit" class="px-6 h-12 bg-primary text-white rounded-xl font-semibold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">save</span> Simpan</button><button type="button" data-action="staff-form-cancel" class="px-6 h-12 border border-outline-variant rounded-xl font-semibold text-sm">Batal</button></div>
+    </form>`:''}
+
+    <div class="space-y-3">
+      <div class="flex items-center justify-between px-1"><h3 class="text-sm font-bold text-on-surface">Rincian per Operator</h3><span class="text-[11px] text-on-surface-variant font-medium">${label}</span></div>
+      ${rows.map(s=>`
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 hover:border-primary/40 transition-colors">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${s.color} flex items-center justify-center text-white font-bold text-sm flex-shrink-0">${s.initials}</div>
+              <div class="min-w-0"><p class="text-sm font-bold text-on-surface truncate">${esc(s.nama)}</p><p class="text-[11px] text-on-surface-variant">Operator · ${s.totalCuci} cucian</p></div>
+            </div>
+            ${isAdmin()?`<div class="flex items-center gap-1 flex-shrink-0">
+              <button data-action="staff-edit" data-id="${s.id}" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">edit</span></button>
+              <button data-action="staff-delete" data-id="${s.id}" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-error-container/30"><span class="material-symbols-outlined text-[18px] text-error">delete</span></button>
+            </div>`:''}
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="bg-surface-container/60 rounded-xl px-3 py-2"><p class="text-[10px] text-on-surface-variant font-medium">Sendiri</p><p class="text-sm font-bold text-on-surface">${s.sendiri}</p></div>
+            <div class="bg-surface-container/60 rounded-xl px-3 py-2"><p class="text-[10px] text-on-surface-variant font-medium">Barengan</p><p class="text-sm font-bold text-amber-600">${s.barengan}</p></div>
+            <div class="bg-surface-container/60 rounded-xl px-3 py-2"><p class="text-[10px] text-on-surface-variant font-medium">Total Cuci</p><p class="text-sm font-bold text-on-surface">${s.totalCuci}</p></div>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-2 mt-2 border-t border-outline-variant/60">
+            <div><p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wide">Total Gaji</p><p class="text-lg font-extrabold text-primary leading-tight">${rp(s.totalGaji)}</p></div>
+            <button data-action="salary-detail" data-id="${s.id}" class="flex items-center gap-1 px-3 py-2 rounded-xl bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 active:scale-95"><span class="material-symbols-outlined text-[16px]">receipt_long</span> Rincian</button>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+function salaryDetailModal(id) {
+  const s = salaryData().find(x=>x.id===id); if(!s) return;
+  const label = {today:'Hari Ini','7d':'7 Hari','30d':'30 Hari',all:'Semua'}[S.salaryPeriod];
+  openModal(`<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm sm:px-4" data-action="modal-backdrop">
+    <div class="bg-surface-container-lowest w-full sm:max-w-md max-h-[88vh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden border border-outline-variant shadow-2xl pop">
+      <div class="p-5 border-b border-outline-variant flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-xl ${s.color} flex items-center justify-center text-white font-bold text-sm flex-shrink-0">${s.initials}</div>
+          <div class="min-w-0"><h3 class="text-base font-bold text-on-surface truncate">${esc(s.nama)}</h3><p class="text-[11px] text-on-surface-variant">Rincian Gaji · ${label}</p></div></div>
+        <button data-action="close-modal" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">close</span></button>
+      </div>
+      <div class="px-5 py-4 bg-primary/5 border-b border-outline-variant">
+        <p class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wide">Total Gaji</p>
+        <p class="text-2xl font-extrabold text-primary mt-0.5">${rp(s.totalGaji)}</p>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-[11px] text-on-surface-variant font-medium">
+          <span>${s.details.length} transaksi</span><span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span><span>Sendiri: ${s.sendiri}</span><span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span><span>Barengan: ${s.barengan}</span><span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span><span>Bruto: ${rp(s.totalHarga)}</span>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-2.5">
+        ${s.details.length?s.details.map(d=>`<div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-surface-container/60">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap"><span class="text-sm font-semibold text-on-surface">${esc(d.jenis)}</span>
+              ${d.bareng?`<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 font-semibold">Barengan</span>`:`<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-primary/15 text-primary font-semibold">Sendiri</span>`}</div>
+            <p class="text-[11px] text-on-surface-variant mt-0.5">${dateOf(d.tanggal)} · ${timeOf(d.tanggal)}</p>
+            <p class="text-[11px] text-on-surface-variant mt-0.5">Harga ${rp(d.harga)} × ${S.commission}%${d.jumlah>1?` ÷ ${d.jumlah} operator`:''}${d.rekan.length?` · Bareng: ${esc(d.rekan.join(', '))}`:''}</p>
+          </div>
+          <p class="text-sm font-bold text-primary whitespace-nowrap">+${rp(d.komisi)}</p>
+        </div>`).join(''):`<div class="text-center py-10"><span class="material-symbols-outlined text-[40px] text-on-surface-variant/50">receipt_long</span><p class="text-sm text-on-surface-variant mt-2">Belum ada transaksi di periode ini</p></div>`}
+      </div>
+      <div class="p-4 border-t border-outline-variant bg-surface-container/40"><button data-action="close-modal" class="w-full h-11 rounded-xl bg-primary text-white font-semibold text-sm active:scale-[.98]">Tutup</button></div>
+    </div>
+  </div>`);
+}
+
+/* ── Modal aturan gaji ── */
+function commissionModal() {
+  S.commissionDraft = S.commission;
+  openModal(`<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" data-action="modal-backdrop">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl overflow-hidden pop">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[20px]">tune</span></div>
+          <div><h3 class="text-base font-bold text-on-surface">Atur Aturan Gaji</h3><p class="text-[11px] text-on-surface-variant">Simulasi · berlaku di halaman ini saja</p></div>
+        </div>
+        <button data-action="close-modal" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">close</span></button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div class="bg-surface-container/60 rounded-xl p-3.5 space-y-2 text-[12px] leading-relaxed text-on-surface-variant">
+          <p class="font-bold text-on-surface text-[13px] flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary icon-fill">info</span> Cara gaji dihitung sekarang</p>
+          <p>Setiap transaksi menyisihkan <b id="commission-inline">${S.commission}%</b> dari harga sebagai <b>kolam gaji</b>. Sisanya bukan bagian gaji operator.</p>
+          <p>• <b>Motor</b> → 1 operator, jadi dia dapat seluruh kolam gaji.<br/>• <b>Mobil</b> → bisa banyak operator, kolam gaji dibagi rata.<br/>• Pembulatan ke bawah sampai rupiah penuh.</p>
+          <p class="text-[11px] text-outline">Perubahan angka di bawah langsung mengubah total gaji di kartu hijau dan rincian tiap operator.</p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Persentase gaji</label>
+            <span id="commission-value" class="text-2xl font-extrabold text-primary">${S.commission}%</span>
+          </div>
+          <input type="range" min="0" max="100" step="1" value="${S.commission}" data-field="commission-range" class="w-full accent-primary" />
+          <div class="flex items-center gap-2 mt-2">
+            <div class="relative flex-1"><input type="number" min="0" max="100" value="${S.commission}" data-field="commission" class="w-full h-10 pl-3 pr-9 bg-surface-container border border-outline-variant rounded-xl text-sm font-bold focus:border-primary outline-none" /><span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-on-surface-variant">%</span></div>
+            ${[30,40,50].map(v=>`<button type="button" data-action="commission-preset" data-value="${v}" class="h-10 px-3 rounded-xl text-xs font-semibold ${S.commission===v?'bg-primary text-white':'bg-surface-container border border-outline-variant text-on-surface-variant'}">${v}%</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="bg-primary/5 border border-primary/20 rounded-xl p-3.5">
+          <p class="text-[10px] font-bold uppercase tracking-wide text-on-surface-variant">Contoh perhitungan</p>
+          <p id="commission-example" class="text-[12px] font-medium text-on-surface mt-1 leading-relaxed">${commissionExample(S.commission)}</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 px-5 py-4 border-t border-outline-variant">
+        <button data-action="close-modal" class="flex-1 h-11 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold text-on-surface-variant">Batal</button>
+        <button data-action="commission-save" class="flex-1 h-11 bg-primary text-white rounded-xl font-bold text-sm shadow-md shadow-primary/20 flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">save</span> Simpan Aturan</button>
+      </div>
+    </div>
+  </div>`);
+}
+function commissionExample(pct) {
+  const pool = Math.floor(100000 * pct / 100);
+  return `Transaksi <b>Rp 100.000</b> → kolam gaji <b class="text-primary">${rp(pool)}</b> (${pct}%). Motor 1 operator dapat ${rp(pool)}; mobil 2 operator dapat ${rp(Math.floor(pool/2))} each.`;
+}
+function syncCommissionUI() {
+  const v = S.commissionDraft;
+  const set = (sel, val) => { const el = $(sel); if (el) el.value = val; };
+  const txt = (sel, val) => { const el = $(sel); if (el) el.innerHTML = val; };
+  set('[data-field="commission"]', v);
+  set('[data-field="commission-range"]', v);
+  txt('#commission-value', v + '%');
+  txt('#commission-inline', v + '%');
+  txt('#commission-example', commissionExample(v));
+}
+
+/* ============================================================
+   PAGE: LAPORAN
+   ============================================================ */
+/* ── Filter data laporan (murni JS) ── */
+function reportRange() {
+  const now = new Date();
+  if (S.reportPreset === 'today') {
+    const s = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return { from:s, to:now, label:'Hari Ini' };
+  }
+  if (S.reportPreset === '7d') {
+    const s = new Date(now.getFullYear(), now.getMonth(), now.getDate()); s.setDate(s.getDate()-6);
+    return { from:s, to:now, label:'7 Hari' };
+  }
+  if (S.reportPreset === 'month') {
+    return { from:new Date(now.getFullYear(), now.getMonth(), 1), to:now, label:'Bulan Ini' };
+  }
+  if (S.reportPreset === 'custom') {
+    const from = S.reportCustomFrom ? new Date(S.reportCustomFrom+'T00:00:00') : new Date(-8.64e15);
+    const to = S.reportCustomTo ? new Date(S.reportCustomTo+'T23:59:59') : new Date(8.64e15);
+    return { from, to, label:'Custom' };
+  }
+  return { from:null, to:null, label:'Semua' };
+}
+function reportTx() {
+  const r = reportRange();
+  return DB.transactions.filter(t=>{
+    const d = new Date(t.created_at);
+    if (r.from && d < r.from) return false;
+    if (r.to && d > r.to) return false;
+    if (S.reportType!=='all' && t.tipe!==S.reportType) return false;
+    if (S.reportModel!=='all' && t.model!==S.reportModel) return false;
+    if (S.reportLayanan!=='all' && t.layanan!==S.reportLayanan) return false;
+    if (S.reportSearch.trim()) {
+      const q = S.reportSearch.toLowerCase();
+      if (![t.plat,t.model,t.type,t.karyawan,t.layanan].join(' ').toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+}
+function reportExp() {
+  const r = reportRange();
+  return DB.expenses.filter(e=>{
+    const d = new Date(e.created_at);
+    if (r.from && d < r.from) return false;
+    if (r.to && d > r.to) return false;
+    if (S.reportExpKat!=='all' && e.kategori!==S.reportExpKat) return false;
+    if (S.reportExpSearch.trim() && !e.nama_pengeluaran.toLowerCase().includes(S.reportExpSearch.toLowerCase())) return false;
+    return true;
+  }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+}
+function reportStatCard(icon, iconBg, iconColor, label, value, sub) {
+  return `<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5">
+    <div class="w-8 h-8 rounded-lg ${iconBg} flex items-center justify-center mb-2.5"><span class="material-symbols-outlined ${iconColor} text-[16px] icon-fill">${icon}</span></div>
+    <p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wide">${label}</p>
+    <h3 class="text-sm font-extrabold mt-0.5 text-on-surface truncate">${value}</h3>
+    <p class="text-[10px] text-on-surface-variant mt-0.5 truncate">${sub}</p>
+  </div>`;
+}
+function pageLaporan() {
+  const txs = reportTx(), exps = reportExp(), rg = reportRange();
+  const total = txs.reduce((s,t)=>s+t.harga,0), count = txs.length;
+  const avg = count ? Math.round(total/count) : 0;
+  const mobil = txs.filter(t=>t.tipe==='mobil'), motor = txs.filter(t=>t.tipe==='motor');
+  const expTotal = exps.reduce((s,e)=>s+e.nominal,0);
+  const byKat = {}; exps.forEach(e=>byKat[e.kategori]=(byKat[e.kategori]||0)+e.nominal);
+  const kategoriList = Object.entries(byKat).sort((a,b)=>b[1]-a[1]);
+  const topKat = kategoriList[0];
+  const models = [...new Set(DB.transactions.map(t=>t.model))].sort((a,b)=>a.localeCompare(b));
+  const pages = Math.max(1, Math.ceil(count / S.reportPerPage));
+  const pg = Math.min(S.reportPage, pages);
+  const paged = txs.slice((pg-1)*S.reportPerPage, pg*S.reportPerPage);
+  const presets = [['today','Hari Ini'],['7d','7 Hari'],['month','Bulan Ini'],['all','Semua'],['custom','Custom']];
+  const isExp = S.reportTab === 'pengeluaran';
+
+  // ── Riwayat: dikelompokkan per hari ──
+  const groups = {};
+  txs.forEach(t=>{ const k = new Date(t.created_at).toDateString(); (groups[k] ||= []).push(t); });
+  const historyHTML = Object.entries(groups).map(([k,list])=>`
+    <div class="mb-4">
+      <div class="flex items-center justify-between gap-2 mb-2 px-1">
+        <p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">${dayLabel(list[0].created_at)} · ${list.length} transaksi</p>
+        <p class="text-[11px] font-bold text-primary">${rp(list.reduce((s,t)=>s+t.harga,0))}</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden divide-y divide-outline-variant/50">
+        ${list.map(t=>`<div class="flex items-center gap-3 p-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${t.tipe==='mobil'?'bg-secondary-container':'bg-error-container'}">${vehicleIcon(t.tipe,'17px')}</div>
+          <div class="flex-1 min-w-0"><p class="text-sm font-semibold text-on-surface truncate">${esc(t.plat)} · ${esc(t.model)}</p><p class="text-[11px] text-on-surface-variant truncate">${esc(t.karyawan)} · ${timeOf(t.created_at)} · ${t.layanan}</p></div>
+          <div class="text-right flex-shrink-0"><p class="text-sm font-bold text-on-surface">${rp(t.harga)}</p><div class="mt-0.5">${badge(t.status)}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('') || `<div class="text-center py-12 bg-surface-container-lowest border border-outline-variant rounded-2xl text-on-surface-variant"><span class="material-symbols-outlined text-[40px] block mb-2 opacity-40">receipt_long</span><p class="text-sm">Tidak ada transaksi sesuai filter</p></div>`;
+
+  const tableHTML = `
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">table_chart</span><h4 class="text-sm font-bold text-on-surface">Daftar Transaksi</h4></div>
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+          <span>Show</span>
+          <select data-action="report-perpage" class="h-8 px-2 pr-6 bg-surface-container border border-outline-variant rounded-lg text-xs font-semibold text-on-surface focus:border-primary outline-none cursor-pointer">
+            ${[5,10,25].map(n=>`<option value="${n}" ${S.reportPerPage===n?'selected':''}>${n}</option>`).join('')}
+          </select>
+          <span>entries</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-surface-container/50 text-[10px] font-bold uppercase tracking-wide text-on-surface-variant">
+            <tr>
+              <th class="px-4 py-2.5 whitespace-nowrap">Tanggal</th>
+              <th class="px-3 py-2.5 whitespace-nowrap">Plat</th>
+              <th class="px-3 py-2.5 whitespace-nowrap">Model</th>
+              <th class="px-3 py-2.5 whitespace-nowrap">Operator</th>
+              <th class="px-3 py-2.5 whitespace-nowrap">Layanan</th>
+              <th class="px-3 py-2.5 whitespace-nowrap">Status</th>
+              <th class="px-4 py-2.5 text-right whitespace-nowrap">Harga</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/50">
+            ${paged.map(t=>`<tr class="hover:bg-surface-container/30 transition-colors">
+              <td class="px-4 py-3 whitespace-nowrap text-on-surface font-medium">${dateOf(t.created_at)}<br/><span class="text-[10px] text-outline">${timeOf(t.created_at)}</span></td>
+              <td class="px-3 py-3 font-bold text-on-surface whitespace-nowrap">${esc(t.plat)}</td>
+              <td class="px-3 py-3 text-on-surface-variant whitespace-nowrap">${esc(t.model)}${t.type?`<br/><span class="text-[10px] text-outline">${esc(t.type)}</span>`:''}</td>
+              <td class="px-3 py-3 text-on-surface-variant whitespace-nowrap">${esc(t.karyawan.split(',')[0].trim())}</td>
+              <td class="px-3 py-3 text-on-surface-variant whitespace-nowrap">${t.layanan}</td>
+              <td class="px-3 py-3 whitespace-nowrap">${badge(t.status)}</td>
+              <td class="px-4 py-3 text-right font-extrabold text-on-surface whitespace-nowrap">${rp(t.harga)}</td>
+            </tr>`).join('') || `<tr><td colspan="7" class="px-4 py-10 text-center text-on-surface-variant">Tidak ada transaksi sesuai filter</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-3 border-t border-outline-variant flex items-center justify-between gap-3 flex-wrap bg-surface-container/20">
+        <span class="text-[11px] text-on-surface-variant font-medium">Menampilkan ${count?((pg-1)*S.reportPerPage+1):0}–${Math.min(pg*S.reportPerPage,count)} dari ${count} transaksi</span>
+        <div class="flex items-center gap-1">
+          <button data-action="report-page" data-value="${pg-1}" ${pg<=1?'disabled':''} class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant disabled:opacity-40"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+          <span class="px-2 text-xs font-bold text-on-surface">${pg} / ${pages}</span>
+          <button data-action="report-page" data-value="${pg+1}" ${pg>=pages?'disabled':''} class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant disabled:opacity-40"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+        </div>
+      </div>
+    </div>`;
+
+  const expenseHTML = `
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-lg bg-success-container flex items-center justify-center mb-2"><span class="material-symbols-outlined text-success text-[16px] icon-fill">trending_up</span></div>
+        <p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wide">Laba Bersih</p>
+        <p class="text-base font-extrabold text-success mt-0.5 truncate">${rp(total-expTotal)}</p>
+        <p class="text-[10px] text-on-surface-variant mt-1">${rg.label}</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+        <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center mb-2"><span class="material-symbols-outlined text-primary text-[16px] icon-fill">category</span></div>
+        <p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wide">Kategori Terbesar</p>
+        <p class="text-base font-extrabold text-on-surface mt-0.5 truncate">${topKat?esc(topKat[0]):'-'}</p>
+        <p class="text-[10px] text-on-surface-variant mt-1">${topKat?rp(topKat[1]):'Belum ada data'}</p>
+      </div>
+    </div>
+    ${kategoriList.length?`<div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4">
+      ${sectionTitle('category','Pengeluaran per Kategori')}
+      <div class="space-y-3">
+        ${kategoriList.map(([kat,val])=>{
+          const pct = expTotal ? Math.round(val/expTotal*100) : 0;
+          return `<div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-on-surface mb-1"><span>${esc(kat)}</span><span>${rp(val)} <span class="opacity-60">(${pct}%)</span></span></div>
+            <div class="h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full rounded-full bg-error transition-all" style="width:${pct}%"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`:''}
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-error">receipt_long</span><h4 class="text-sm font-bold text-on-surface">Daftar Pengeluaran</h4></div>
+        <span class="text-[11px] text-on-surface-variant font-semibold">${exps.length} item</span>
+      </div>
+      <div class="divide-y divide-outline-variant/50">
+        ${exps.map(e=>`<div class="flex items-center gap-3 px-4 py-3">
+          <div class="w-9 h-9 rounded-full bg-error-container flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-error text-[17px]">money_off</span></div>
+          <div class="flex-1 min-w-0"><p class="text-sm font-semibold text-on-surface truncate">${esc(e.nama_pengeluaran)}</p><p class="text-[11px] text-on-surface-variant truncate">${esc(e.kategori)} · ${dateOf(e.created_at)}</p></div>
+          <p class="text-sm font-bold text-error whitespace-nowrap">-${rp(e.nominal)}</p>
+        </div>`).join('') || `<div class="py-10 text-center text-sm text-on-surface-variant">Tidak ada pengeluaran sesuai filter</div>`}
+      </div>
+    </div>`;
+
+  return `
+  <div class="w-full space-y-4 lg:space-y-6">
+    <div class="flex items-start justify-between gap-3">
+      <div><h2 class="text-[22px] font-extrabold text-on-surface">Riwayat &amp; Laporan</h2><p class="text-sm text-on-surface-variant font-medium mt-0.5">Pantau semua transaksi dan performa</p></div>
+      <button data-action="export" class="h-9 px-3 flex-shrink-0 bg-primary text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-primary/20"><span class="material-symbols-outlined text-[16px]">download</span> Ekspor</button>
+    </div>
+
+    <div class="flex bg-surface-container-lowest border border-outline-variant rounded-2xl p-1 gap-1">
+      ${[['history','Riwayat Transaksi'],['report','Laporan']].map(t=>`<button data-action="laporan-tab" data-value="${t[0]}" class="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${S.laporanTab===t[0]?'bg-primary text-white shadow-md shadow-primary/20':'text-on-surface-variant hover:bg-surface-container'}">${t[1]}</button>`).join('')}
+    </div>
+
+    ${S.laporanTab==='history' ? `
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3 space-y-3">
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+          <input type="text" placeholder="Cari plat, model, atau operator..." value="${esc(S.reportSearch)}" data-field="report-search" class="w-full h-11 pl-10 pr-3 bg-surface-container border border-outline-variant rounded-xl text-sm font-medium focus:border-primary" /></div>
+        <div class="flex gap-1.5 flex-wrap items-center">
+          ${[['all','Semua'],['mobil','Mobil'],['motor','Motor']].map(t=>`<button data-action="report-type" data-value="${t[0]}" class="px-3 py-1.5 rounded-full text-xs font-semibold ${S.reportType===t[0]?'bg-primary text-white':'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'}">${t[1]}</button>`).join('')}
+          <span class="ml-auto text-[11px] text-on-surface-variant font-semibold">${count} transaksi · ${rp(total)}</span>
+        </div>
+      </div>
+      <div>${historyHTML}</div>
+    ` : `
+      <div class="relative overflow-hidden rounded-2xl p-5 shadow-lg text-white ${isExp?'bg-gradient-to-br from-error via-error to-error/80 shadow-error/20':'bg-gradient-to-br from-primary via-primary to-primary/80 shadow-primary/20'}">
+        <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/10"></div>
+        <div class="absolute -right-2 -bottom-8 w-24 h-24 rounded-full bg-white/5"></div>
+        <div class="relative">
+          <div class="flex items-center gap-2 opacity-90"><span class="material-symbols-outlined text-[16px]">${isExp?'money_off':'payments'}</span><p class="text-[11px] font-semibold uppercase tracking-wider">${isExp?'Pengeluaran':'Total Pendapatan'} · ${rg.label}</p></div>
+          <p class="text-3xl font-extrabold mt-1.5 tracking-tight">${rp(isExp?expTotal:total)}</p>
+          <div class="flex items-center gap-3 mt-3 text-[11px] font-medium opacity-90">
+            ${isExp?`<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">receipt_long</span> ${exps.length} item</span><span class="w-1 h-1 rounded-full bg-white/60"></span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">category</span> ${kategoriList.length} kategori</span>`
+                  :`<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">receipt_long</span> ${count} unit</span><span class="w-1 h-1 rounded-full bg-white/60"></span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">monitoring</span> Rata-rata ${rp(avg)}</span>`}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+        <button data-action="report-filter-open" class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-container/50 transition-colors">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span></span>
+            <span class="min-w-0"><span class="block text-xs font-bold text-on-surface leading-none">Periode &amp; Filter</span><span class="block text-[11px] text-on-surface-variant truncate">${rg.label} · ${isExp?exps.length+' item':count+' transaksi'}</span></span>
+          </span>
+          <span class="flex items-center gap-2 shrink-0"><span class="hidden sm:inline text-[11px] text-primary font-semibold">${S.reportFilterOpen?'Tutup':'Ubah'}</span><span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform ${S.reportFilterOpen?'rotate-180':''}">expand_more</span></span>
+        </button>
+        ${S.reportFilterOpen?`<div class="px-4 pb-4 pt-3 border-t border-outline-variant/50 space-y-3 bg-surface-container/20">
+          <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wide text-on-surface-variant">Periode</span><button data-action="report-reset" class="h-7 px-2.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">restart_alt</span> Reset</button></div>
+          <div class="flex gap-2 overflow-x-auto pb-1 hide-scrollbar -mx-1 px-1">
+            ${presets.map(p=>`<button data-action="report-preset" data-value="${p[0]}" class="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${S.reportPreset===p[0]?'bg-primary text-white shadow-md':'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-high'}">${p[1]}</button>`).join('')}
+          </div>
+          ${S.reportPreset==='custom'?`<div class="grid grid-cols-2 gap-2">
+            <div><label class="text-[10px] font-semibold text-on-surface-variant uppercase block mb-1">Dari</label><input type="date" value="${esc(S.reportCustomFrom)}" data-action="report-date-from" class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm focus:border-primary outline-none" /></div>
+            <div><label class="text-[10px] font-semibold text-on-surface-variant uppercase block mb-1">Sampai</label><input type="date" value="${esc(S.reportCustomTo)}" data-action="report-date-to" class="w-full h-9 px-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm focus:border-primary outline-none" /></div>
+          </div>`:''}
+          <div class="h-px bg-outline-variant/40"></div>
+          ${isExp?`
+            <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span><input type="text" placeholder="Cari pengeluaran..." value="${esc(S.reportExpSearch)}" data-field="report-exp-search" class="w-full h-11 pl-10 pr-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm focus:border-primary" /></div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button data-action="report-exp-kat" data-value="all" class="px-3 py-1.5 rounded-full text-[11px] font-semibold ${S.reportExpKat==='all'?'bg-primary text-white':'bg-surface-container-lowest border border-outline-variant text-on-surface-variant'}">Semua</button>
+              ${KATEGORI.map(k=>`<button data-action="report-exp-kat" data-value="${k}" class="px-3 py-1.5 rounded-full text-[11px] font-semibold ${S.reportExpKat===k?'bg-primary text-white':'bg-surface-container-lowest border border-outline-variant text-on-surface-variant'}">${k}</button>`).join('')}
+            </div>
+          `:`
+            <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span><input type="text" placeholder="Cari plat, model, operator..." value="${esc(S.reportSearch)}" data-field="report-search" class="w-full h-11 pl-10 pr-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm focus:border-primary" /></div>
+            <div class="grid grid-cols-3 gap-2">
+              <select data-action="report-type" data-select="1" class="h-10 px-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs font-semibold text-on-surface focus:border-primary outline-none">
+                <option value="all" ${S.reportType==='all'?'selected':''}>Semua Tipe</option><option value="mobil" ${S.reportType==='mobil'?'selected':''}>Mobil</option><option value="motor" ${S.reportType==='motor'?'selected':''}>Motor</option>
+              </select>
+              <select data-action="report-model" class="h-10 px-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs font-semibold text-on-surface focus:border-primary outline-none">
+                <option value="all">Semua Model</option>${models.map(m=>`<option value="${esc(m)}" ${S.reportModel===m?'selected':''}>${esc(m)}</option>`).join('')}
+              </select>
+              <select data-action="report-layanan" class="h-10 px-2 bg-surface-container-lowest border border-outline-variant rounded-xl text-xs font-semibold text-on-surface focus:border-primary outline-none">
+                <option value="all">Semua Layanan</option>${['Expres Wash','Hidrolik Wash'].map(l=>`<option value="${l}" ${S.reportLayanan===l?'selected':''}>${l}</option>`).join('')}
+              </select>
+            </div>
+          `}
+        </div>`:''}
+      </div>
+
+      <div class="flex bg-surface-container-lowest border border-outline-variant rounded-xl p-1 gap-1">
+        ${[['transaksi','payments','Transaksi'],['pengeluaran','receipt_long','Pengeluaran']].map(t=>`<button data-action="report-tab" data-value="${t[0]}" class="flex-1 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 ${S.reportTab===t[0]?(t[0]==='pengeluaran'?'bg-error text-white shadow shadow-error/20':'bg-primary text-white shadow shadow-primary/20'):'text-on-surface-variant hover:bg-surface-container'}"><span class="material-symbols-outlined text-[16px]">${t[1]}</span>${t[2]}</button>`).join('')}
+      </div>
+
+      ${isExp ? expenseHTML : `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${reportStatCard('receipt_long','bg-success-container','text-success','Total Unit',count+' unit',rp(total))}
+          ${reportStatCard('monitoring','bg-tertiary-container','text-tertiary','Rata-rata',rp(avg),'per unit')}
+          ${reportStatCard('directions_car','bg-secondary-container','text-primary','Mobil',mobil.length+' unit',rp(mobil.reduce((s,t)=>s+t.harga,0)))}
+          ${reportStatCard('motorcycle','bg-error-container','text-error','Motor',motor.length+' unit',rp(motor.reduce((s,t)=>s+t.harga,0)))}
+        </div>
+        ${tableHTML}
+      `}
+    `}
+  </div>`;
+}
+
+/* ============================================================
+   PAGE: PENGELUARAN
+   ============================================================ */
+const EXP_FORM = { nama:'', kategori:'', nominal:'', keterangan:'' };
+const KATEGORI = ['Operasional','Obat','Sabun','Perlengkapan','Gaji','Lainnya'];
+const KAT_COLORS = { Operasional:'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300', Obat:'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', Sabun:'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300', Perlengkapan:'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300', Gaji:'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', Lainnya:'bg-surface-container text-on-surface-variant' };
+function filteredExpenses() {
+  return DB.expenses.filter(e=>{
+    if (S.pKat!=='all' && (e.kategori||'Lainnya')!==S.pKat) return false;
+    if (S.pSearch.trim()) { const q=S.pSearch.toLowerCase(); return e.nama_pengeluaran.toLowerCase().includes(q)||(e.kategori||'').toLowerCase().includes(q); }
+    return true;
+  }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+}
+function expenseListHTML() {
+  const list = filteredExpenses();
+  if (!list.length) return `<div class="text-center py-12 bg-surface-container-lowest border border-outline-variant rounded-2xl text-on-surface-variant"><span class="material-symbols-outlined text-[40px] block mb-2 opacity-40">receipt_long</span><p class="text-sm">Tidak ada pengeluaran</p></div>`;
+  return `<ul class="space-y-2.5">${list.map(e=>`
+    <li class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+      <div class="p-4 flex items-start justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap"><p class="text-sm font-semibold text-on-surface break-words">${esc(e.nama_pengeluaran)}</p>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${KAT_COLORS[e.kategori]||KAT_COLORS.Lainnya}">${esc(e.kategori)}</span></div>
+          ${e.keterangan?`<p class="text-xs text-on-surface-variant mt-0.5 truncate">${esc(e.keterangan)}</p>`:''}
+          <p class="text-[11px] text-outline mt-1">${dateOf(e.created_at)} · ${timeOf(e.created_at)}</p>
+        </div>
+        <span class="text-sm font-extrabold text-error shrink-0 whitespace-nowrap">-${rp(e.nominal)}</span>
+      </div>
+      ${isAdmin()?`<div class="border-t border-outline-variant/50 px-4 py-2 flex items-center justify-end gap-2 bg-surface-container/40">
+        <button data-action="expense-edit" data-id="${e.id}" class="h-8 px-3 rounded-lg bg-yellow-400/15 text-yellow-700 text-[11px] font-bold flex items-center gap-1 active:scale-95"><span class="material-symbols-outlined text-[14px]">edit</span> Edit</button>
+        <button data-action="expense-delete" data-id="${e.id}" class="h-8 px-3 rounded-lg bg-error-container/60 text-error text-[11px] font-bold flex items-center gap-1 active:scale-95"><span class="material-symbols-outlined text-[14px]">delete</span> Hapus</button>
+      </div>`:''}
+    </li>`).join('')}</ul>`;
+}
+function expenseFormHTML(edit) {
+  const f = edit || EXP_FORM;
+  return `
+    <div class="space-y-3">
+      <div><label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide block mb-1">Nama Pengeluaran <span class="text-error">*</span></label>
+        <input type="text" data-field="nama" value="${esc(f.nama)}" placeholder="Contoh: Beli sabun, bayar listrik..." class="w-full h-11 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm focus:border-primary" /></div>
+      <div><label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide block mb-1">Kategori <span class="text-error">*</span></label>
+        <select data-field="kategori" class="w-full h-11 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm focus:border-primary appearance-none">
+          <option value="">Pilih kategori</option>
+          ${KATEGORI.map(k=>`<option value="${k}" ${f.kategori===k?'selected':''}>${k}</option>`).join('')}
+        </select></div>
+      <div><label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide block mb-1">Nominal <span class="text-error">*</span></label>
+        <div class="relative"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-on-surface-variant">Rp</span>
+          <input type="text" inputMode="numeric" data-field="nominal" value="${esc(f.nominal)}" placeholder="0" class="w-full h-11 pl-10 pr-4 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold focus:border-primary" /></div></div>
+      <div><label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide block mb-1">Keterangan</label>
+        <input type="text" data-field="keterangan" value="${esc(f.keterangan)}" placeholder="Opsional — catatan tambahan" class="w-full h-11 px-4 bg-surface-container border border-outline-variant rounded-xl text-sm focus:border-primary" /></div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" data-action="expense-form-cancel" class="flex-1 h-11 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold text-on-surface-variant">Batal</button>
+        <button type="button" data-action="${edit?'expense-save-edit':'expense-save-add'}" data-id="${edit?edit.id:''}" class="flex-1 h-11 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/20 active:scale-95">${edit?'Simpan':'Tambah Pengeluaran'}</button>
+      </div>
+    </div>`;
+}
+function pagePengeluaran() {
+  const total = DB.expenses.reduce((s,e)=>s+e.nominal,0);
+  const byKat = {}; DB.expenses.forEach(e=>byKat[e.kategori]=(byKat[e.kategori]||0)+e.nominal);
+  const top = Object.entries(byKat).sort((a,b)=>b[1]-a[1])[0];
+  return `
+  <div class="w-full space-y-4 lg:space-y-6">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0"><h2 class="text-[22px] font-extrabold text-on-surface">Pengeluaran</h2><p class="text-sm text-on-surface-variant font-medium mt-0.5">Catat semua pengeluaran toko</p></div>
+      ${isAdmin()&&!S.expForm?`<button data-action="expense-form" class="h-10 px-4 flex-shrink-0 bg-primary text-white rounded-2xl text-sm font-semibold flex items-center gap-1.5 shadow-lg shadow-primary/20 active:scale-95"><span class="material-symbols-outlined text-[18px]">add</span> Tambah</button>`:''}
+      ${!isAdmin()?`<span class="bg-amber-500/10 text-amber-600 text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1 flex-shrink-0"><span class="material-symbols-outlined text-[16px]">visibility</span>Guest</span>`:''}
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="relative overflow-hidden bg-gradient-to-br from-error via-error to-error/85 rounded-2xl p-4 min-w-0 text-white shadow-lg shadow-error/20">
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="relative">
+          <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center mb-2"><span class="material-symbols-outlined text-white text-[16px] icon-fill">money_off</span></div>
+          <p class="text-[10px] text-white/80 font-bold uppercase tracking-wide">Total Pengeluaran</p>
+          <p class="text-base font-extrabold mt-0.5 break-words text-white">${rp(total)}</p>
+          <p class="text-[11px] text-white/70 mt-1">${DB.expenses.length} item · ${Object.keys(byKat).length} kategori</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center mb-2"><span class="material-symbols-outlined text-primary text-[16px] icon-fill">category</span></div>
+        <p class="text-[10px] text-on-surface-variant font-semibold uppercase tracking-wide">Kategori Terbesar</p>
+        ${top?`<p class="text-base font-extrabold text-on-surface mt-0.5 truncate">${top[0]}</p><p class="text-[11px] text-on-surface-variant mt-1">${rp(top[1])}</p>`:'<p class="text-base font-extrabold text-on-surface-variant mt-0.5">-</p>'}
+      </div>
+    </div>
+
+    ${isAdmin()&&S.expForm?`<div class="bg-surface-container-lowest border-2 border-primary/40 rounded-2xl p-4 shadow-lg shadow-primary/10 pop">
+      <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-bold text-on-surface">Tambah Pengeluaran</h2><button data-action="expense-form-cancel" class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">close</span></button></div>
+      ${expenseFormHTML(null)}
+    </div>`:''}
+
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl overflow-hidden">
+      <div class="w-full flex items-center justify-between gap-3 px-4 py-3">
+        <span class="flex items-center gap-2 min-w-0"><span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span></span>
+          <span class="min-w-0"><span class="block text-xs font-bold text-on-surface leading-none">Periode &amp; Filter</span><span class="block text-[11px] text-on-surface-variant truncate">${filteredExpenses().length} hasil</span></span></span>
+        <span class="text-[11px] text-primary font-semibold">Semua data</span>
+      </div>
+      <div class="px-4 pb-4 pt-3 border-t border-outline-variant/50 space-y-3 bg-surface-container/20">
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+          <input type="text" placeholder="Cari pengeluaran..." value="${esc(S.pSearch)}" data-field="p-search" class="w-full h-11 pl-10 pr-3 bg-surface-container-lowest border border-outline-variant rounded-xl text-sm font-medium focus:border-primary" /></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <button data-action="p-kat" data-value="all" class="px-3 py-1.5 rounded-full text-[11px] font-semibold ${S.pKat==='all'?'bg-primary text-white':'bg-surface-container-lowest border border-outline-variant text-on-surface-variant'}">Semua</button>
+          ${KATEGORI.map(k=>`<button data-action="p-kat" data-value="${k}" class="px-3 py-1.5 rounded-full text-[11px] font-semibold ${S.pKat===k?'bg-primary text-white':'bg-surface-container-lowest border border-outline-variant text-on-surface-variant'}">${k}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">list_alt</span><h2 class="text-sm font-bold text-on-surface">Riwayat Pengeluaran</h2></div>
+        <span class="text-[11px] text-on-surface-variant bg-surface-container px-2 py-1 rounded-full font-semibold">${filteredExpenses().length} item</span>
+      </div>
+      <div id="expense-list">${expenseListHTML()}</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderPage() {
+  const pages = {
+    '/':pageDashboard, '/Transaksi':pageTransaksi, '/Kendaraan':pageKendaraan,
+    '/Karyawan':pageKaryawan, '/Laporan':pageLaporan, '/Pengeluaran':pagePengeluaran,
+  };
+  if (!pages[S.page]) S.page = '/';
+  $('#content').innerHTML = pages[S.page]();
+  $('#content').className = 'page-fade';
+  if (S.page === '/') {
+    drawChart();
+    if (!window._chartRO) {
+      window._chartRO = new ResizeObserver(() => drawChart());
+      window._chartRO.observe($('#trend-chart').parentElement);
+    } else {
+      window._chartRO.disconnect();
+      window._chartRO.observe($('#trend-chart').parentElement);
+    }
+  }
+}
+function rerenderKeepFocus(sel) {
+  const active = document.activeElement;
+  const pos = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+  renderPage();
+  const el = $(sel);
+  if (el) { el.focus(); if (pos !== null) { try { el.setSelectionRange(pos, pos); } catch {} } }
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function confirmDelete(title, message, onConfirm) {
+  openModal(`<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" data-action="modal-backdrop">
+    <div class="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl overflow-hidden pop">
+      <div class="p-5 flex items-start gap-3">
+        <div class="w-11 h-11 rounded-xl bg-error-container flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-error text-[24px] icon-fill">delete_forever</span></div>
+        <div class="flex-1 min-w-0"><h3 class="text-base font-bold text-on-surface">${title}</h3><p class="text-sm text-on-surface-variant mt-1">${message}</p></div>
+      </div>
+      <div class="flex gap-2 px-5 pb-5">
+        <button data-action="close-modal" class="flex-1 h-11 bg-surface-container border border-outline-variant rounded-xl text-sm font-semibold text-on-surface-variant">Batal</button>
+        <button data-action="confirm-delete-yes" class="flex-1 h-11 bg-error text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[16px]">delete</span> Hapus</button>
+      </div>
+    </div>
+  </div>`);
+  window._pendingDelete = onConfirm;
+}
+
+const actions = {
+  menu: () => { S.drawer = true; renderShell(); renderPage(); },
+  'close-drawer': () => { if (S.drawer) { S.drawer = false; renderShell(); renderPage(); } },
+  collapse: () => { S.collapsed = !S.collapsed; renderShell(); renderPage(); },
+  theme: () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', S.theme);
+    renderShell(); renderPage();
+  },
+  profile: () => { $('#profile-menu').classList.toggle('hidden'); },
+  'toggle-role': () => { S.role = isAdmin() ? 'guest' : 'admin'; $('#profile-menu').classList.add('hidden'); if (!['/','/Transaksi'].includes(S.page) && S.role==='guest') go('/'); else { renderShell(); renderPage(); } toast(`Mode ${isAdmin()?'Admin':'Guest'} aktif`); },
+  logout: () => { $('#profile-menu').classList.add('hidden'); toast('Demo: logout tidak tersedia'); },
+  'password-modal': () => {
+    $('#profile-menu').classList.add('hidden');
+    openModal(`<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" data-action="modal-backdrop">
+      <div class="w-full max-w-sm bg-surface-container-lowest rounded-2xl shadow-xl p-6 border border-outline-variant pop">
+        <h2 class="text-xl font-bold text-on-surface mb-1">Ganti Password</h2>
+        <p class="text-sm text-on-surface-variant mb-4">Demo — form ini hanya contoh tampilan.</p>
+        <div class="space-y-3">
+          <input type="password" placeholder="Password saat ini" class="w-full px-3 py-2.5 bg-surface-container rounded-lg border border-outline-variant text-on-surface" />
+          <input type="password" placeholder="Password baru" class="w-full px-3 py-2.5 bg-surface-container rounded-lg border border-outline-variant text-on-surface" />
+          <input type="password" placeholder="Konfirmasi password baru" class="w-full px-3 py-2.5 bg-surface-container rounded-lg border border-outline-variant text-on-surface" />
+        </div>
+        <div class="flex justify-end gap-2 mt-5"><button data-action="close-modal" class="px-4 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container rounded-lg">Batal</button><button data-action="close-modal" class="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-medium">Simpan</button></div>
+      </div>
+    </div>`);
+  },
+  'dismiss-toast': (d) => { S.toasts = S.toasts.filter(t => String(t.id)!==d.id); renderToasts(); },
+  'close-modal': () => closeModal(),
+  'modal-backdrop': (d, e) => { if (e.target === e.currentTarget) closeModal(); },
+  'confirm-delete-yes': () => { const fn = window._pendingDelete; closeModal(); if (fn) fn(); },
+  finish: (d) => {
+    const t = DB.transactions.find(x=>x.id===d.id); if (!t) return;
+    t.status = 'Selesai'; toast(`Transaksi ${t.plat} selesai`); renderPage();
+  },
+  'chart-menu': () => { $('#chart-menu').classList.toggle('hidden'); },
+  'chart-range': (d) => { S.chartRange = d.value; renderPage(); },
+
+  // Transaksi
+  'tx-tipe': (d) => { if (!isAdmin()) return; TFORM.tipe=d.value; TFORM.model=''; TFORM.operators=[]; renderPage(); },
+  'tx-model': (d) => { if (!isAdmin()) return; TFORM.model=d.value; renderPage(); },
+  'tx-layanan': (d) => { if (!isAdmin()) return; TFORM.layanan=d.value; renderPage(); },
+  'tx-bayar': (d) => { if (!isAdmin()) return; TFORM.bayar=d.value; renderPage(); },
+  'op-toggle': () => { if (isAdmin()) $('#op-menu').classList.toggle('hidden'); },
+  'op-check': (d) => {
+    if (!isAdmin()) return;
+    if (TFORM.tipe==='motor') TFORM.operators=[d.value];
+    else TFORM.operators = TFORM.operators.includes(d.value) ? TFORM.operators.filter(x=>x!==d.value) : [...TFORM.operators,d.value];
+    renderPage();
+  },
+  'op-remove': (d) => { TFORM.operators = TFORM.operators.filter(x=>x!==d.value); renderPage(); },
+
+  // Kendaraan
+  'k-tipe': (d) => { KFORM.tipe=d.value; renderPage(); },
+  'k-filter': (d) => { S.kFilter=d.value; renderPage(); },
+  'vehicle-edit': (d) => editVehicleModal(d.id),
+  'vehicle-delete': (d) => {
+    const v = DB.vehicles.find(x=>x.id===d.id); if(!v) return;
+    confirmDelete('Hapus Kendaraan?', `Yakin mau hapus <span class="font-semibold text-on-surface">${esc(v.name)}</span> dari daftar model? Data transaksi lama tetap tersimpan.`, () => {
+      DB.vehicles = DB.vehicles.filter(x=>x.id!==v.id); toast(`"${v.name}" dihapus`); renderPage();
+    });
+  },
+  'e-tipe': (d) => {
+    const form = $('form[data-form="vehicle-edit"]'); if(!form) return;
+    $$('[data-action="e-tipe"]', form).forEach(b=>{
+      const on = b.dataset.value===d.value;
+      b.className = `h-11 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 transition-all ${on?'bg-primary text-white shadow-md shadow-primary/20':'bg-surface-container border border-outline-variant text-on-surface-variant'}`;
+    });
+  },
+
+  // Karyawan
+  'salary-period': (d) => { S.salaryPeriod=d.value; renderPage(); },
+  'commission-modal': () => commissionModal(),
+  'commission-preset': (d) => { S.commissionDraft = Number(d.value); syncCommissionUI(); $$('[data-action="commission-preset"]').forEach(b=>{ const on=Number(b.dataset.value)===S.commissionDraft; b.className=`h-10 px-3 rounded-xl text-xs font-semibold ${on?'bg-primary text-white':'bg-surface-container border border-outline-variant text-on-surface-variant'}`; }); },
+  'commission-save': () => {
+    const v = Math.min(100, Math.max(0, Math.round(Number(S.commissionDraft) || 0)));
+    S.commission = v; closeModal(); toast(`Aturan gaji disimpan: ${v}% per transaksi`); renderPage();
+  },
+  'staff-form': () => { S.staffForm=true; renderPage(); },
+  'staff-form-cancel': () => { S.staffForm=false; renderPage(); },
+  'salary-detail': (d) => salaryDetailModal(d.id),
+  'staff-edit': (d) => {
+    const s = DB.staff.find(x=>x.id===d.id); if(!s) return;
+    openModal(`<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" data-action="modal-backdrop">
+      <div class="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl p-5 pop">
+        <h3 class="text-base font-bold text-on-surface mb-3">Edit Operator</h3>
+        <input type="text" data-field="nama" value="${esc(s.nama)}" class="w-full h-11 px-3 bg-surface-container border-2 border-primary rounded-xl text-sm font-medium outline-none" />
+        <div class="flex gap-2 mt-4"><button data-action="staff-save" data-id="${s.id}" class="flex-1 h-10 bg-primary text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">check</span> Simpan</button><button data-action="close-modal" class="flex-1 h-10 border border-outline-variant rounded-lg text-xs font-semibold">Batal</button></div>
+      </div>
+    </div>`);
+  },
+  'staff-save': (d) => {
+    const s = DB.staff.find(x=>x.id===d.id); if(!s) return;
+    const val = $('[data-field="nama"]', $('#modal-root')).value.trim();
+    if (!val) return toast('Nama operator wajib diisi!', false);
+    s.nama = val; s.initials = val.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || val.slice(0,2).toUpperCase();
+    closeModal(); toast('Nama operator berhasil diubah'); renderPage();
+  },
+  'staff-delete': (d) => {
+    const s = DB.staff.find(x=>x.id===d.id); if(!s) return;
+    confirmDelete('Hapus Operator?', `Yakin mau hapus <span class="font-semibold text-on-surface">${esc(s.nama)}</span> dari daftar operator? Riwayat transaksi tetap tersimpan.`, () => {
+      DB.staff = DB.staff.filter(x=>x.id!==s.id); toast('Operator berhasil dihapus'); renderPage();
+    });
+  },
+
+  // Laporan
+  'laporan-tab': (d) => { S.laporanTab=d.value; renderPage(); },
+  'report-tab': (d) => { S.reportTab=d.value; S.reportPage=1; renderPage(); },
+  'report-filter-open': () => { S.reportFilterOpen=!S.reportFilterOpen; renderPage(); },
+  'report-preset': (d) => { S.reportPreset=d.value; S.reportPage=1; renderPage(); },
+  'report-reset': () => {
+    Object.assign(S,{ reportPreset:'all', reportCustomFrom:'', reportCustomTo:'', reportType:'all', reportModel:'all', reportLayanan:'all', reportSearch:'', reportExpKat:'all', reportExpSearch:'', reportPage:1 });
+    toast('Filter dikembalikan ke semula'); renderPage();
+  },
+  'report-page': (d) => { S.reportPage=Math.max(1,Number(d.value)); renderPage(); },
+  'report-perpage': (d,e) => { S.reportPerPage=Number(e.target.value); S.reportPage=1; renderPage(); },
+  'report-type': (d,e) => { S.reportType = d.select ? e.target.value : d.value; S.reportPage=1; renderPage(); },
+  'report-model': (d,e) => { S.reportModel=e.target.value; S.reportPage=1; renderPage(); },
+  'report-layanan': (d,e) => { S.reportLayanan=e.target.value; S.reportPage=1; renderPage(); },
+  'report-exp-kat': (d) => { S.reportExpKat=d.value; S.reportPage=1; renderPage(); },
+  'report-date-from': (d,e) => { S.reportCustomFrom=e.target.value; S.reportPage=1; renderPage(); },
+  'report-date-to': (d,e) => { S.reportCustomTo=e.target.value; S.reportPage=1; renderPage(); },
+  export: () => {
+    const exp = S.laporanTab==='report' && S.reportTab==='pengeluaran';
+    const data = exp ? reportExp() : reportTx();
+    const head = exp ? ['Tanggal','Nama','Kategori','Nominal'] : ['Tanggal','Plat','Model','Tipe','Operator','Layanan','Status','Harga'];
+    const body = data.map(e => exp
+      ? [dateOf(e.created_at),e.nama_pengeluaran,e.kategori,e.nominal]
+      : [dateOf(e.created_at),e.plat,e.model,e.tipe,e.karyawan,e.layanan,e.status,e.harga]);
+    // eslint-disable-next-line no-undef
+    const csv = [head,...body].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const blob = new Blob(['\ufeff'+csv], { type:'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `Laporan_demo_${exp?'pengeluaran':'transaksi'}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast(`Ekspor ${data.length} baris berhasil (data dummy)`);
+  },
+
+  // Pengeluaran
+  'expense-form': () => { S.expForm=true; renderPage(); },
+  'expense-form-cancel': () => { closeModal(); S.expForm=false; Object.assign(EXP_FORM,{nama:'',kategori:'',nominal:'',keterangan:''}); renderPage(); },
+  'p-kat': (d) => { S.pKat=d.value; renderPage(); },
+  'expense-save-add': () => {
+    const btn = $('[data-action="expense-save-add"]');
+    const f = btn ? btn.closest('.space-y-3') : document;
+    const get = k => $(`[data-field="${k}"]`, f).value;
+    const nama=get('nama').trim(), kategori=get('kategori'), nominal=parseRupiahInput(get('nominal'));
+    if (!nama) return toast('Nama pengeluaran wajib diisi', false);
+    if (!kategori) return toast('Kategori wajib dipilih', false);
+    if (isNaN(nominal)||nominal<=0) return toast('Nominal harus angka positif', false);
+    DB.expenses.push({ id:uid('e'), nama_pengeluaran:nama, kategori, nominal, keterangan:get('keterangan').trim(), created_at:new Date().toISOString() });
+    S.expForm=false; Object.assign(EXP_FORM,{nama:'',kategori:'',nominal:'',keterangan:''});
+    toast('Pengeluaran berhasil ditambahkan!'); renderPage();
+  },
+  'expense-edit': (d) => {
+    const e = DB.expenses.find(x=>x.id===d.id); if(!e) return;
+    openModal(`<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm sm:p-4" data-action="modal-backdrop">
+      <div class="w-full sm:max-w-md bg-surface-container-lowest border border-outline-variant rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto pop">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant sticky top-0 z-10 bg-surface-container-lowest rounded-t-3xl">
+          <h3 class="text-base font-bold text-on-surface">Edit Pengeluaran</h3>
+          <button data-action="close-modal" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px] text-on-surface-variant">close</span></button>
+        </div>
+        <div class="p-6">${expenseFormHTML({id:e.id,nama:e.nama_pengeluaran,kategori:e.kategori,nominal:e.nominal.toLocaleString('id-ID'),keterangan:e.keterangan||''})}</div>
+      </div>
+    </div>`);
+  },
+  'expense-save-edit': (d) => {
+    const e = DB.expenses.find(x=>x.id===d.id); if(!e) return;
+    const f = $('#modal-root');
+    const get = k => $(`[data-field="${k}"]`, f).value;
+    const nama=get('nama').trim(), kategori=get('kategori'), nominal=parseRupiahInput(get('nominal'));
+    if (!nama) return toast('Nama pengeluaran wajib diisi', false);
+    if (!kategori) return toast('Kategori wajib dipilih', false);
+    if (isNaN(nominal)||nominal<=0) return toast('Nominal harus angka positif', false);
+    Object.assign(e,{nama_pengeluaran:nama,kategori,nominal,keterangan:get('keterangan').trim()});
+    closeModal(); toast('Pengeluaran berhasil diperbarui!'); renderPage();
+  },
+  'expense-delete': (d) => {
+    const e = DB.expenses.find(x=>x.id===d.id); if(!e) return;
+    confirmDelete('Hapus Pengeluaran?', `Yakin mau hapus <span class="font-semibold text-on-surface">${esc(e.nama_pengeluaran)}</span>?`, () => {
+      DB.expenses = DB.expenses.filter(x=>x.id!==e.id); toast('Data pengeluaran dihapus'); renderPage();
+    });
+  },
+};
+
+/* ============================================================
+   EVENT DELEGATION
+   ============================================================ */
+document.addEventListener('click', (e) => {
+  const nav = e.target.closest('[data-nav]');
+  if (nav) { go(nav.dataset.nav); return; }
+  const el = e.target.closest('[data-action]');
+  // Input/select ditangani lewat event change & input, bukan click
+  // (kalau tidak, dropdown filter bakal langsung tertutup saat diklik)
+  if (el && actions[el.dataset.action] && !['INPUT','SELECT','TEXTAREA'].includes(el.tagName)) { e.preventDefault(); actions[el.dataset.action](el.dataset, e); return; }
+  if (!e.target.closest('#profile-menu') && $('#profile-menu')) $('#profile-menu').classList.add('hidden');
+  if (!e.target.closest('#chart-menu') && $('#chart-menu')) $('#chart-menu').classList.add('hidden');
+});
+
+document.addEventListener('change', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (el && actions[el.dataset.action]) actions[el.dataset.action](el.dataset, e);
+});
+
+document.addEventListener('input', (e) => {
+  const f = e.target.dataset.field;
+  if (!f) return;
+  const v = e.target.value;
+  if (f === 'k-search') { S.kSearch=v; const box=$('#vehicle-list'); if(box) box.innerHTML=vehicleListHTML(); const count=$('#k-count'); if(count) count.textContent=`${vehicleRows().length} model`; }
+  else if (f === 'p-search') { S.pSearch=v; const box=$('#expense-list'); if(box) box.innerHTML=expenseListHTML(); }
+  else if (f === 'expres' || f === 'hidrolik') { e.target.value = formatRupiahInput(v); }
+  else if (f === 'nominal') { e.target.value = formatRupiahInput(v); }
+  else if (f === 'plate') { TFORM.plate = v.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,9); }
+  else if (f === 'type') { TFORM.type = v; }
+  else if (f === 'name') { KFORM.name = v; }
+  else if (f === 'report-search') { S.reportSearch=v; S.reportPage=1; rerenderKeepFocus('[data-field="report-search"]'); }
+  else if (f === 'report-exp-search') { S.reportExpSearch=v; rerenderKeepFocus('[data-field="report-exp-search"]'); }
+  else if (f === 'commission' || f === 'commission-range') {
+    S.commissionDraft = Math.min(100, Math.max(0, Number(v) || 0));
+    syncCommissionUI();
+  }
+});
+
+document.addEventListener('submit', (e) => {
+  const form = e.target.closest('form[data-form]');
+  if (!form) return;
+  e.preventDefault();
+  const kind = form.dataset.form;
+  const get = k => { const el = $(`[data-field="${k}"]`, form); return el ? el.value : ''; };
+
+  if (kind === 'transaksi') {
+    if (!isAdmin()) return;
+    if (!TFORM.model) return toast('Pilih model kendaraan!', false);
+    if (!TFORM.operators.length) return toast('Pilih minimal 1 operator!', false);
+    const price = priceOf(TFORM.model, TFORM.layanan);
+    if (!price) return toast('Harga tidak ditemukan untuk model ini!', false);
+    DB.transactions.unshift({ id:uid('t'), plat:formatPlate(TFORM.plate)||'N/A', model:TFORM.model, type:TFORM.type.trim()||undefined, karyawan:TFORM.operators.join(', '), layanan:TFORM.layanan==='expres'?'Expres Wash':'Hidrolik Wash', bayar:TFORM.bayar==='tunai'?'Tunai':TFORM.bayar==='qris'?'QRIS':'Transfer', harga:price, status:'Proses', tipe:TFORM.tipe, created_at:new Date().toISOString() });
+    Object.assign(TFORM,{plate:'',model:'',type:'',operators:[]});
+    toast('Transaksi berhasil disimpan!'); renderPage();
+  }
+
+  if (kind === 'vehicle-add') {
+    const name=get('name').trim(), tipe=KFORM.tipe, pExp=parseRupiahInput(get('expres')), pHid=parseRupiahInput(get('hidrolik'));
+    if (!name||isNaN(pExp)||isNaN(pHid)) return toast('Isi semua data dengan benar!', false);
+    if (DB.vehicles.some(v=>v.name.toLowerCase()===name.toLowerCase()&&v.tipe===tipe)) return toast('Nama model sudah ada!', false);
+    DB.vehicles.push({id:uid('v'),name,tipe,price_expres:pExp,price_hidrolik:pHid,created_at:new Date().toISOString()});
+    Object.assign(KFORM,{name:'',expres:'',hidrolik:''});
+    toast('Kendaraan berhasil ditambahkan'); renderPage();
+  }
+
+  if (kind === 'vehicle-edit') {
+    const v = DB.vehicles.find(x=>x.id===form.dataset.id); if(!v) return;
+    const name=get('name').trim(), pExp=parseRupiahInput(get('price_expres')), pHid=parseRupiahInput(get('price_hidrolik'));
+    if (!name||isNaN(pExp)||isNaN(pHid)) return toast('Isi semua data dengan benar!', false);
+    if (DB.vehicles.some(x=>x.id!==v.id&&x.name.toLowerCase()===name.toLowerCase())) return toast('Nama model sudah ada!', false);
+    const tipeBtn = $('[data-action="e-tipe"].bg-primary', form);
+    Object.assign(v,{name,tipe:tipeBtn?tipeBtn.dataset.value:v.tipe,price_expres:pExp,price_hidrolik:pHid});
+    closeModal(); toast('Kendaraan berhasil diperbarui'); renderPage();
+  }
+
+  if (kind === 'staff-add') {
+    const nama=get('nama').trim(); if(!nama) return toast('Nama operator wajib diisi!', false);
+    DB.staff.push({id:uid('s'),nama,jabatan:'Operator',initials:nama.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(),color:['bg-primary','bg-success','bg-amber-500','bg-purple-500','bg-cyan-500'][Math.floor(Math.random()*5)],status:'Aktif'});
+    S.staffForm=false; toast('Operator berhasil ditambahkan'); renderPage();
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const p = location.hash.slice(1) || '/';
+  if (p !== S.page) go(p);
+});
+
+/* ============================================================
+   BOOT — MURNI JavaScript
+   Tidak ada database, Supabase, fetch, API, atau localStorage untuk data.
+   Semua data dummy hanya hidup di objek DB di memory (reset saat reload).
+   ============================================================ */
+renderShell();
+renderPage();
+
+// Tunggu CSS Tailwind CDN selesai disuntikkan sebelum konten ditampilkan,
+// supaya tidak ada kedip/glitch stylesheet saat halaman di-reload.
+function revealDemo() { document.body.classList.add('ready'); }
+if (document.readyState === 'complete') {
+  requestAnimationFrame(() => requestAnimationFrame(revealDemo));
+} else {
+  window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(revealDemo)));
+}
+setTimeout(revealDemo, 500); // fallback kalau event load terlewat
+</script>
+<!-- Tombol balik ke portofolio -->
+<a href="/" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#004ac6;color:#fff;font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,74,198,.35);">&#8592; Kembali ke Portofolio</a>
+</body>
+</html>

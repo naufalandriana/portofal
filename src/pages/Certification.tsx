@@ -146,22 +146,6 @@ function Certification() {
         skills: t('certifications.items.network.details.skills', { returnObjects: true }),
         credential: t('certifications.items.network.details.credential')
       }
-    },
-    {
-      id: "upcoming",
-      title: t('certifications.items.upcoming.title'),
-      issuer: t('certifications.items.upcoming.issuer'),
-      date: t('certifications.items.upcoming.date'),
-      icon: "assets/logo/progres-icon.svg",
-      iconType: "image",
-      color: "accent",
-      description: t('certifications.items.upcoming.description'),
-      certificateLink: null,
-      status: "in-progress",
-      details: {
-        skills: [],
-        credential: ""
-      }
     }
   ];
 

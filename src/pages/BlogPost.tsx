@@ -70,6 +70,7 @@ const BlogPost = () => {
       setLoading(true);
       setErrorMsg('');
       try {
+        if (!supabase) throw new Error('Supabase belum dikonfigurasi.');
         const { data, error } = await supabase
             .from('posts')
             .select('id, title, content, created_at, slug') 

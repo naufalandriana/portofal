@@ -264,13 +264,7 @@
             "Network Administration"
           ],
           "credential": "21212087840-8851/DTA/BLSDM.Komdigi/2026"
-        }},
-      "upcoming": {
-        "title": "New Certification",
-        "issuer": "Coming Soon", 
-        "date": "Expected March 2025",
-        "description": "Currently working on a new professional certification to expand my expertise"
-      }
+        }}
     }
   },
   "footer": {
@@ -283,6 +277,12 @@
     "noProjects": "No projects found in this category",
     "categories": ["All", "Web Development", "Networking"],
     "items": {
+      "cucikendaraan": {
+        "title": "Cahaya Steam – Car & Bike Wash",
+        "category": "Web Development",
+        "description": "Website for managing a vehicle wash business, handling vehicle data and business operations with an Admin and Guest access system.",
+        "tech": ["Next.js", "React.js", "TypeScript", "Vercel"]
+      },
       "portofal": {
         "title": "Portofal",
         "category": "Web Portofolio",

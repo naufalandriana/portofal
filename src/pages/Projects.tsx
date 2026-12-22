@@ -75,6 +75,17 @@ function Projects() {
 
   const projects: Project[] = [
     {
+      id: "cucikendaraan",
+      title: t('projects.items.cucikendaraan.title'),
+      category: "Web Development", // Tetap pakai nilai asli untuk filter
+      description: t('projects.items.cucikendaraan.description'),
+      image: "/assets/project/web/cuci-kendaraan.png",
+      tech: t('projects.items.cucikendaraan.tech', { returnObjects: true }) as string[],
+      github: "https://github.com/naufalandriana/carwash",
+      demo: "/demo/steam.html",
+      icon: "ph-car"
+    },
+    {
       id: "portofal",
       title: t('projects.items.portofal.title'),
       category: "Web Development", // Tetap pakai nilai asli untuk filter
